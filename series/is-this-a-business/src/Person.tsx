@@ -97,10 +97,11 @@ export type PersonProps = {
   opacity?: number;
   holding?: string | null; // a piece of clothing in the front hand
   sit?: boolean;
+  hideBasket?: boolean; // 'carry' pose without the laundry basket (tree, crate)
 };
 
 export const Person: React.FC<PersonProps> = ({
-  x, y, s = 1, face = 1, walk = null, pose = 'idle', poseK = 1, look = JONAS, expr = 'neutral', basket = null, sweat = 0, tap = 0, ow = OW, blink = false, opacity = 1, holding = null, sit = false,
+  x, y, s = 1, face = 1, walk = null, pose = 'idle', poseK = 1, look = JONAS, expr = 'neutral', basket = null, sweat = 0, tap = 0, ow = OW, blink = false, opacity = 1, holding = null, sit = false, hideBasket = false,
 }) => {
   const sw = ow / s;
   const walking = walk !== null;
@@ -278,7 +279,7 @@ export const Person: React.FC<PersonProps> = ({
         <path d={`M${hc.x - 70} ${hc.y - 66} q -14 24 0 30 q 14 -6 0 -30 Z`} fill={C.sky} stroke={C.ink} strokeWidth={sw * 0.8} opacity={sweat} transform={`translate(0 ${10 * (1 - sweat)})`} />
       )}
       {/* basket in front of the body */}
-      {basketAt && <g transform={`translate(${basketAt.x},${basketAt.y})`}><Basket clothes={basket} sw={sw} /></g>}
+      {basketAt && !hideBasket && <g transform={`translate(${basketAt.x},${basketAt.y})`}><Basket clothes={basket} sw={sw} /></g>}
       {pose === 'phone' && <rect x={74} y={-512 + bob} width={50} height={86} rx={10} fill={C.ink} stroke={C.ink} strokeWidth={sw} />}
       {/* front arm */}
       <Limb pts={[sh, af.e, af.h]} w={42} color={look.hoodie} sw={sw} />

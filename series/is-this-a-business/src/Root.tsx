@@ -7,6 +7,8 @@ import {Part4} from './Part4';
 import {Part5} from './Part5';
 import {Case2P1} from './Case2P1';
 import {Case3P1} from './Case3P1';
+import {Case4P1} from './Case4P1';
+import {Case5P1} from './Case5P1';
 import T1 from './part1.json';
 import T2 from './part2.json';
 import T3 from './part3.json';
@@ -14,6 +16,8 @@ import T4 from './part4.json';
 import T5 from './part5.json';
 import TC2 from './c2p1.json';
 import TC3 from './c3p1.json';
+import TC4 from './c4p1.json';
+import TC5 from './c5p1.json';
 
 export const Root: React.FC = () => (
   <>
@@ -24,6 +28,8 @@ export const Root: React.FC = () => (
     <Composition id="Part4" component={Part4} durationInFrames={Math.round(T4.end * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Part5" component={Part5} durationInFrames={Math.round(T5.end * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Case2Part1" component={Case2P1} durationInFrames={Math.round(TC2.end * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="Case5" component={Case5P1} durationInFrames={Math.round(TC5.end * 30)} fps={30} width={1080} height={1920} />
+    <Composition id="Case4" component={Case4P1} durationInFrames={Math.round(TC4.end * 30)} fps={30} width={1080} height={1920} />
     <Composition id="Case3" component={Case3P1} durationInFrames={Math.round(TC3.end * 30)} fps={30} width={1080} height={1920} />
   </>
 );

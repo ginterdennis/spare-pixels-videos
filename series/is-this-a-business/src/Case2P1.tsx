@@ -94,7 +94,7 @@ const Parcel: React.FC<{x: number; y: number; s?: number; rot?: number}> = ({x, 
 );
 
 /** Floor-4 landing close-up: 4A (Jonas, gold door) left, 4B right. `openA`/`openB` 0..1 door swing. */
-export const Landing: React.FC<{t: number; openA: number; openB: number; children?: React.ReactNode; matEmpty?: number; insideA?: React.ReactNode}> = ({t, openA, openB, children, matEmpty = 0, insideA}) => {
+export const Landing: React.FC<{t: number; openA: number; openB: number; children?: React.ReactNode; matEmpty?: number; insideA?: React.ReactNode; labels?: [string, string]}> = ({t, openA, openB, children, matEmpty = 0, insideA, labels = ['4A', '4B']}) => {
   const door = (x: number, label: string, open: number, col: string, inside?: React.ReactNode) => (
     <g>
       <text x={x + 130} y={570} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={44} fill={C.ink}>{label}</text>
@@ -117,8 +117,8 @@ export const Landing: React.FC<{t: number; openA: number; openB: number; childre
       {/* ceiling lamp */}
       <line x1={540} y1={300} x2={540} y2={380} stroke={C.ink} strokeWidth={4} />
       <path d="M 490 420 L 590 420 L 570 380 L 510 380 Z" fill={C.gold} stroke={C.ink} strokeWidth={5} strokeLinejoin="round" />
-      {door(150, '4A', openA, C.gold, insideA)}
-      {door(680, '4B', openB, C.wallDark)}
+      {door(150, labels[0], openA, C.gold, insideA)}
+      {door(680, labels[1], openB, C.wallDark)}
       {/* floor + doormats */}
       <rect x={0} y={FLOOR_Y} width={1080} height={1920 - FLOOR_Y} fill={C.floor} />
       <line x1={0} y1={FLOOR_Y} x2={1080} y2={FLOOR_Y} stroke={C.ink} strokeWidth={OW} />
