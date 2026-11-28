@@ -259,7 +259,7 @@ const BigHook: React.FC<{t: number}> = ({t}) => {
   return (
     <div style={{position: 'absolute', left: 60, width: 960, top: 1236, display: 'flex', justifyContent: 'center', opacity: o}}>
       <div style={{background: 'rgba(14,10,28,0.94)', border: '3px solid #3A2C6E', borderRadius: 26, boxShadow: '0 0 40px rgba(176,92,255,0.38)', padding: '24px 36px 28px', textAlign: 'center', transform: `scale(${breathe})`}}>
-        <div style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 54, lineHeight: '66px', color: BRAND.starlight, textTransform: 'uppercase'}}>How one crate became</div>
+        <div style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 50, lineHeight: '62px', color: BRAND.starlight, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>How one crate became</div>
         <div style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 80, lineHeight: '96px', textTransform: 'uppercase', backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(176,92,255,0.6))'}}>1,000 kilos.</div>
       </div>
     </div>

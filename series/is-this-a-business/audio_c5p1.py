@@ -2,6 +2,7 @@
 import json
 import vo_tight  # noqa: F401  (patches voice.say: inner pauses cut, 10% faster, Whisper re-check)
 from audio_lib import *
+from kit import snare
 from hook import hook_sfx
 from voice import narrate, place
 
@@ -49,11 +50,7 @@ m.add(T["car"], snare(), gain=0.14)
 m.add(T["car"] + 0.1, tri(mtof(52), 0.25), gain=0.2)
 m.add(T["car"] + 0.3, tri(mtof(52), 0.25), gain=0.2)
 
-# D: floor 3, she can't lift it
-thunk(m, T["sD"][0])
-m.add(T["sD"][0] + 0.5, whoosh(0.4, 300, 900, seed=6), gain=0.14)
-clink(T["sD"][0] + 0.6, n=5, gain=0.07)
-pop(m, T["sD"][0] + 0.9, 79)
+# (scene D, the neighbour on floor 3, was cut for length: sD has zero length)
 
 # E: Saturday crate run up the whole house, the receipt
 thunk(m, T["sE"][0])
@@ -76,7 +73,6 @@ cues = place([
     (T["reveal"] + 0.05, "One crate of water weighs about 15 kilos, and Jonas lives 80 stairs up."),
     (T["sB"][0] + 0.1, "He needs six a month, and every empty one goes back down."),
     (T["sC"][0] + 0.1, "That's over 1,000 kilos a year, as heavy as a small car."),
-    (T["sD"][0] + 0.1, "His neighbor on the third floor can't carry them at all."),
     (T["sE"][0] + 0.1, "Idea: one Saturday a week, Jonas runs the crates up for the whole house."),
     (T["rcpt"] + 0.05, "At two euros a crate, ten flats pay him 120 euros a month."),
     (T["ask"] + 0.05, "Is this a business? Yes or no?"),
