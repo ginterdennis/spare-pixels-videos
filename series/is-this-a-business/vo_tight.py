@@ -72,6 +72,7 @@ def _words(s):
     out = []
     import re as _re
     s = _re.sub(r"\$\s?(\d+(?:\.\d+)?)", r"\1 dollars", s)
+    s = _re.sub(r"(?<=\d),(?=\d{3})", "", s)          # "1,000" and "1000" are the same word
     for w in _orig_words(s.replace("CO 2", "CO2").replace("C02", "CO2").replace("%", " percent")):
         out.append(_ALIAS.get(w, w))
     return out

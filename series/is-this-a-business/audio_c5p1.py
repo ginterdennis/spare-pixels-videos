@@ -78,7 +78,7 @@ cues = place([
     (T["sC"][0] + 0.1, "That's over 1,000 kilos a year, as heavy as a small car."),
     (T["sD"][0] + 0.1, "His neighbor on the third floor can't carry them at all."),
     (T["sE"][0] + 0.1, "Idea: one Saturday a week, Jonas runs the crates up for the whole house."),
-    (T["rcpt"] + 0.05, "Two euros a crate, so ten flats pay him 120 euros a month."),
+    (T["rcpt"] + 0.05, "At two euros a crate, ten flats pay him 120 euros a month."),
     (T["ask"] + 0.05, "Is this a business? Yes or no?"),
 ], end=T["end"], max_late=0.4)
 spans = narrate(m, cues)
