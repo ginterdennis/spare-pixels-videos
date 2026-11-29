@@ -117,7 +117,8 @@ def _words(s):
                lambda m: f"{m.group(1)}{m.group(2) or ''} dollars", s).replace("%", " percent")
     s = re.sub(r"\[[a-z ]+\]", " ", s.lower())
     s = re.sub(r"\b(\d+)\b", lambda m: _NUMWORDS.get(m.group(1), m.group(1)), s)
-    return [_ALIAS.get(w, w) for w in re.sub(r"[^a-z0-9 ]", " ", s).split()]
+    # Whisper writes "$420" for a spoken "420" in a money sentence: the word "dollars" is not compared (29 Nov)
+    return [_ALIAS.get(w, w) for w in re.sub(r"[^a-z0-9 ]", " ", s).split() if w not in ("dollar", "dollars")]
 
 
 _NUMWORDS = {str(i): w for i, w in enumerate("zero one two three four five six seven eight nine ten".split())}
