@@ -111,7 +111,10 @@ _ALIAS = {"kilometers": "km", "kilometer": "km", "kilometres": "km", "kilometre"
 def _words(s):
     # Whisper writes "km", "90%", "$6", "tons" for what A+ says as "kilometers", "90 percent", "six dollars",
     # "tonnes": compare them as the same words, or every such line burns 5 retakes (~6 min) for nothing (28 Nov).
-    s = re.sub(r"\$\s?(\d+(?:\.\d+)?)", r"\1 dollars", s).replace("%", " percent")
+    # 29 Nov: "$175,000" / "175,000" and "$15 billion" are the same words as "175000 dollars" / "15 billion dollars"
+    s = re.sub(r"(?<=\d),(?=\d{3})", "", s)
+    s = re.sub(r"\$\s?(\d+(?:\.\d+)?)(\s?(?:hundred|thousand|million|billion|trillion)\b)?",
+               lambda m: f"{m.group(1)}{m.group(2) or ''} dollars", s).replace("%", " percent")
     s = re.sub(r"\[[a-z ]+\]", " ", s.lower())
     s = re.sub(r"\b(\d+)\b", lambda m: _NUMWORDS.get(m.group(1), m.group(1)), s)
     return [_ALIAS.get(w, w) for w in re.sub(r"[^a-z0-9 ]", " ", s).split()]
