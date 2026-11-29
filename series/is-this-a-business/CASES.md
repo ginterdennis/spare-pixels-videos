@@ -1,5 +1,7 @@
 # "Is this a business?" cases: used and planned
 
+> **US-first (user, 29 Nov 2026):** every new case uses US dollars, imperial units and a US setting (US prices from US sources). Cases 1-5 in the table below are in euros and metric and stay as made; planned cases are converted to US when they are made. See `brand/README.md` "American audience first".
+
 Rule (user, 26 Nov 2026): one Business video every day (TikTok 20:25, IG 20:55). Default = a NEW everyday case built like 022 (problem a stranger gets in 3 s, escalating counter/stakes, the small business idea as the twist, a rough cost receipt with checked prices, "Comment YES or NO", voice A+, 15-27 s). A case gets a follow-up only with 1,000+ views or 5+ new followers. **Never repeat a case.** Add every new case here the day it is made.
 
 ## Used

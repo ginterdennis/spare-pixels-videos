@@ -18,6 +18,18 @@ A dark **void** ground with sparse stars. Near the bottom sits a planet's edge, 
 6. **Seamless loop** (VIEWS.md V6): the last frame is frame 0. Background motion (star twinkle, camera drift) is periodic over the length (`brand.ground(cv, t, loop=length)`).
 7. **Before scheduling:** `python3 kit/brandcheck.py videos/<file>.mp4` must pass (B1 dark ground, B2 icon in place, B3 no off-brand colour areas, B4 loop), next to `kit/hookcheck.py`.
 8. **Topics:** a mix of maths, technology, business, science and energy. AI stays low-key: it can appear inside a story but is never the theme or the default pick. No politics. No asks (no like, follow, share, save or subscribe).
+9. **American audience first** (user, 29 Nov 2026), see the next section. Dollars, imperial units, US dates and spelling, US examples, in the picture, the voiceover and the caption.
+
+## American audience first (user, 29 Nov 2026)
+The user: "Make sure the videos are catered towards an American audience first ... we use dollars, we use the imperial system ... the U.S. stuff first." Every new video, caption and YouTube description follows this.
+- **Money:** US dollars (`$`), with US prices and amounts that feel real to an American (rent, wages, store prices, US-style businesses). Convert, don't just swap the symbol: a 10 euro part becomes a realistic US price, and checked prices come from US sources. Write `$1,000.50`. The voice says "dollars". No `€`, `EUR` or "euros" anywhere.
+- **Units:** imperial first: feet, inches, miles, pounds, ounces, gallons, `°F`, mph, square feet, miles per gallon. Metric or SI only where it is the science standard (nanometers, joules, watts, kWh, volts), and then add an everyday US comparison (football fields, school buses, gallons of milk). No kilos, meters, litres or `°C` as the main unit on screen or in the voiceover.
+- **Dates and time:** month/day/year (`11/29/2026`, "Nov 29"), 12-hour clock with AM/PM, US time zones (ET, CT, PT) when a time is named.
+- **Words and spelling:** American English (color, center, apartment not flat, elevator not lift, sidewalk, trash, gas, cell phone, soccer; the first floor is the ground floor). Short plain sentences as before.
+- **References:** US places, brands, stores, sports, holidays (Thanksgiving, Black Friday), school and work life. Pick current-affairs explainers that matter to Americans first, still with no politics.
+- **Numbers:** short scale (billion = 1,000 million), commas for thousands. Spell numbers and units out the way an American says them ("sixty-eight degrees Fahrenheit"); the Whisper check must hear them.
+- **Fact checks:** prefer US sources (US agencies, US price data) for prices, laws and rules of thumb; say when a number is a US figure.
+- **Queue audit:** before a video that is already made goes out, check it for `€`, kilos, meters, `°C`, `DD.MM` dates and non-US wording; re-render it if it fails. Already published videos stay as they are. Posting times are still on the Berlin clock until the user says otherwise.
 
 ## How, per engine
 - **skia-python / PIL videos** (explainers, current-affairs, number facts, puzzles): `kit/brand.py`.
