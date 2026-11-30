@@ -248,9 +248,9 @@ const BigHook: React.FC<{t: number}> = ({t}) => {
   const breathe = 1 + 0.015 * Math.sin(t * 5);
   return (
     <div style={{position: 'absolute', left: 60, width: 960, top: 1236, display: 'flex', justifyContent: 'center', opacity: o}}>
-      <div style={{background: 'rgba(14,10,28,0.94)', border: '3px solid #3A2C6E', borderRadius: 26, boxShadow: '0 0 40px rgba(176,92,255,0.38)', padding: '24px 36px 28px', textAlign: 'center', transform: `scale(${breathe})`}}>
-        <div style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 50, lineHeight: '62px', color: BRAND.starlight, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>How one drip became</div>
-        <div style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 80, lineHeight: '96px', textTransform: 'uppercase', backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(176,92,255,0.6))'}}>3,000 gallons.</div>
+      <div style={{background: nc(C.white, 'rgba(14,10,28,0.94)'), border: nc(`6px solid ${C.ink}`, '3px solid #3A2C6E'), borderRadius: 26, boxShadow: nc(`9px 9px 0 ${C.ink}`, '0 0 40px rgba(176,92,255,0.38)'), padding: '24px 36px 28px', textAlign: 'center', transform: `scale(${breathe})`}}>
+        <div style={{fontFamily: nc(FONT.sans, FONT.display), fontWeight: nc('900', '800') as any, fontSize: 50, lineHeight: '62px', color: nc(C.ink, BRAND.starlight), textTransform: 'uppercase', whiteSpace: 'nowrap'}}>How one drip became</div>
+        <div style={{fontWeight: 900, fontSize: 80, lineHeight: '96px', textTransform: 'uppercase', ...(LOOK === 'neon' ? {fontFamily: FONT.display, backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(176,92,255,0.6))'} : {fontFamily: FONT.sans, color: C.coral})}}>3,000 gallons.</div>
       </div>
     </div>
   );

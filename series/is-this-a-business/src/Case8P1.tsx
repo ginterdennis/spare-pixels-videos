@@ -16,7 +16,7 @@ import {rnd} from './Case4P1';
 // sunrise, $25 a building per storm (fiction); pros charge $30-$70 per visit (HomeGuide snow removal cost guide, 2026).
 const inS = (t: number, s: number[]) => t >= s[0] && t < s[1];
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const SNOW = BRAND.starlight;
+const SNOW = nc('#FFFFFF', BRAND.starlight);
 const NB = NEIGHBOURS[2].look;
 
 // ---------------------------------------------------------------- falling snow (periodic over the video length)
@@ -34,7 +34,7 @@ const Flakes: React.FC<{t: number; n?: number; heavy?: number}> = ({t, n = 110, 
         const y = lerp(-40, 1980, u);
         const x = x0 + 26 * Math.sin(u * Math.PI * 2 * cyc + i);
         const r = 3 + 5 * rnd(i + 900);
-        return <circle key={i} cx={x} cy={y} r={r} fill={SNOW} opacity={(0.55 + 0.4 * rnd(i + 50)) * (i < n * heavy ? 1 : 0)} />;
+        return <circle key={i} cx={x} cy={y} r={r} fill={SNOW} stroke={nc(C.ink, 'none')} strokeWidth={1.5} opacity={(0.55 + 0.4 * rnd(i + 50)) * (i < n * heavy ? 1 : 0)} />;
       })}
     </g>
   );
@@ -51,7 +51,7 @@ const SnowBand: React.FC<{x0: number; x1: number; y: number; h: number; seed?: n
     d += ` Q ${x - (x1 - x0) / n / 2} ${yy - h * 0.25} ${x} ${yy}`;
   }
   d += ` L ${x1} ${y + 4} Z`;
-  return <path d={d} fill={SNOW} opacity={0.93 * o} style={{filter: 'drop-shadow(0 0 10px rgba(242,247,255,0.35))'}} />;
+  return <path d={d} fill={SNOW} opacity={0.93 * o} stroke={nc(C.ink, 'none')} strokeWidth={3} style={{filter: LOOK === 'neon' ? 'drop-shadow(0 0 10px rgba(242,247,255,0.35))' : undefined}} />;
 };
 
 // ---------------------------------------------------------------- the street in front of Jonas's building
@@ -61,7 +61,7 @@ const Facade: React.FC<{t: number; depth: number; doorOpen?: number; tickets?: n
   const win = (x: number, y: number, lit: boolean, k: number) => (
     <g key={`${x}-${y}`}>
       <rect x={x} y={y} width={150} height={180} rx={6} fill={lit ? nc('#FFE7A0', '#2B2152') : C.glass} stroke={C.ink} strokeWidth={5} />
-      {lit && <rect x={x + 8} y={y + 8} width={134} height={164} rx={4} fill={BRAND.ultraviolet} opacity={0.18 + 0.05 * Math.sin(t * 2 + k)} />}
+      {lit && LOOK === 'neon' && <rect x={x + 8} y={y + 8} width={134} height={164} rx={4} fill={nc(C.lilac, BRAND.ultraviolet)} opacity={0.18 + 0.05 * Math.sin(t * 2 + k)} />}
       <line x1={x + 75} y1={y} x2={x + 75} y2={y + 180} stroke={C.ink} strokeWidth={4} />
       <line x1={x} y1={y + 90} x2={x + 150} y2={y + 90} stroke={C.ink} strokeWidth={4} />
       <SnowBand x0={x - 12} x1={x + 162} y={y + 190} h={depth * 16} seed={x + y} />
@@ -78,7 +78,7 @@ const Facade: React.FC<{t: number; depth: number; doorOpen?: number; tickets?: n
       <text x={540} y={600} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={54} fill={C.ink} opacity={0.9}>No. 14</text>
       {/* door + stoop */}
       <rect x={430} y={700} width={220} height={SW - 140 - 700} fill={C.ink} />
-      <rect x={444} y={716} width={192} height={SW - 140 - 716} fill={BRAND.ultraviolet} opacity={0.3 * doorOpen} />
+      <rect x={444} y={716} width={192} height={SW - 140 - 716} fill={nc(C.lilac, BRAND.ultraviolet)} opacity={0.3 * doorOpen} />
       <g transform={`translate(430,0) scale(${lerp(1, 0.16, doorOpen)},1)`}>
         <rect x={0} y={700} width={220} height={SW - 140 - 700} fill={C.wallDark} stroke={C.ink} strokeWidth={OW} />
         <rect x={26} y={730} width={168} height={70} rx={6} fill={C.glass} stroke={C.ink} strokeWidth={4} />
@@ -87,8 +87,8 @@ const Facade: React.FC<{t: number; depth: number; doorOpen?: number; tickets?: n
       {/* tickets on the door */}
       {Array.from({length: tickets}, (_, k) => (
         <g key={k} transform={`translate(${470 + k * 52},${790 + k * 14}) rotate(${-8 + k * 9})`}>
-          <rect x={-34} y={-46} width={68} height={92} rx={5} fill={BRAND.night} stroke={BRAND.sunPink} strokeWidth={5} />
-          <text x={0} y={10} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={22} fill={BRAND.sunPink}>${[100, 150, 250][k]}</text>
+          <rect x={-34} y={-46} width={68} height={92} rx={5} fill={nc(C.white, BRAND.night)} stroke={nc(C.coral, BRAND.sunPink)} strokeWidth={5} />
+          <text x={0} y={10} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={22} fill={nc(C.coral, BRAND.sunPink)}>${[100, 150, 250][k]}</text>
         </g>
       ))}
       {/* steps */}
@@ -107,8 +107,8 @@ const Facade: React.FC<{t: number; depth: number; doorOpen?: number; tickets?: n
       {/* street lamp */}
       <line x1={960} y1={SW + 10} x2={960} y2={640} stroke={C.ink} strokeWidth={10} />
       <path d="M 960 640 Q 960 600 920 600" fill="none" stroke={C.ink} strokeWidth={8} />
-      <circle cx={905} cy={612} r={70} fill={BRAND.starlight} opacity={0.08} />
-      <rect x={884} y={598} width={44} height={24} rx={8} fill={BRAND.starlight} stroke={C.ink} strokeWidth={4} />
+      <circle cx={905} cy={612} r={70} fill={nc(C.ink, BRAND.starlight)} opacity={0.08} />
+      <rect x={884} y={598} width={44} height={24} rx={8} fill={nc(C.ink, BRAND.starlight)} stroke={C.ink} strokeWidth={4} />
       {children}
       <SnowBand x0={-10} x1={1090} y={SW + 8} h={depth * 40} seed={7} />
     </g>
@@ -128,14 +128,14 @@ const Clock: React.FC<{t: number; at: number; dur: number; x: number; y: number;
   const red = left <= 0.5;
   return (
     <g transform={`translate(${x},${y}) scale(${s * k})`}>
-      <circle r={150} fill={BRAND.night} stroke={red ? BRAND.sunPink : BRAND.cyan} strokeWidth={10} style={{filter: `drop-shadow(0 0 18px ${red ? 'rgba(255,90,223,0.6)' : 'rgba(34,230,255,0.5)'})`}} />
+      <circle r={150} fill={nc(C.white, BRAND.night)} stroke={red ? nc(C.coral, BRAND.sunPink) : nc(C.teal, BRAND.cyan)} strokeWidth={10} style={{filter: `drop-shadow(0 0 18px ${red ? 'rgba(255,90,223,0.6)' : 'rgba(34,230,255,0.5)'})`}} />
       {Array.from({length: 12}, (_, i) => {
         const b = (i / 12) * Math.PI * 2;
         return <line key={i} x1={Math.cos(b) * 120} y1={Math.sin(b) * 120} x2={Math.cos(b) * 136} y2={Math.sin(b) * 136} stroke={C.ink} strokeWidth={6} />;
       })}
-      <line x1={0} y1={0} x2={Math.cos(a) * 104} y2={Math.sin(a) * 104} stroke={red ? BRAND.sunPink : BRAND.cyan} strokeWidth={9} strokeLinecap="round" />
+      <line x1={0} y1={0} x2={Math.cos(a) * 104} y2={Math.sin(a) * 104} stroke={red ? nc(C.coral, BRAND.sunPink) : nc(C.teal, BRAND.cyan)} strokeWidth={9} strokeLinecap="round" />
       <circle r={12} fill={C.ink} />
-      <text x={0} y={78} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={44} fill={red ? BRAND.sunPink : BRAND.starlight}>{`${hh}:${String(mm).padStart(2, '0')}`}</text>
+      <text x={0} y={78} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={44} fill={red ? nc(C.coral, BRAND.sunPink) : nc(C.ink, BRAND.starlight)}>{`${hh}:${String(mm).padStart(2, '0')}`}</text>
     </g>
   );
 };
@@ -174,14 +174,14 @@ const Ticket: React.FC<{t: number; at: number; amount: number; x: number; y: num
   const sq = 1 + 0.12 * Math.max(0, 1 - Math.abs(t - at) / 0.08);
   return (
     <g transform={`translate(${lerp(x + 700, x, k)},${lerp(y - 300, y, k)}) rotate(${lerp(rot + 50, rot, k)}) scale(${s * sq})`}>
-      <rect x={-170} y={-230} width={340} height={460} rx={14} fill={BRAND.night} stroke={BRAND.sunPink} strokeWidth={9} style={{filter: 'drop-shadow(0 0 22px rgba(255,90,223,0.45))'}} />
-      <text x={0} y={-160} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={BRAND.haze}>NOTICE OF</text>
-      <text x={0} y={-124} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={BRAND.haze}>VIOLATION #{n}</text>
-      <line x1={-130} y1={-96} x2={130} y2={-96} stroke={BRAND.haze} strokeWidth={3} strokeDasharray="10 8" />
-      <text x={0} y={-40} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={BRAND.starlight}>SIDEWALK</text>
-      <text x={0} y={2} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={BRAND.starlight}>NOT CLEARED</text>
-      <text x={0} y={120} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={96} fill={BRAND.sunPink}>${amount}</text>
-      <text x={0} y={190} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={24} fill={BRAND.haze}>NEW YORK CITY</text>
+      <rect x={-170} y={-230} width={340} height={460} rx={14} fill={nc(C.white, BRAND.night)} stroke={nc(C.coral, BRAND.sunPink)} strokeWidth={9} style={{filter: LOOK === 'neon' ? 'drop-shadow(0 0 22px rgba(255,90,223,0.45))' : undefined}} />
+      <text x={0} y={-160} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={nc(C.navy, BRAND.haze)}>NOTICE OF</text>
+      <text x={0} y={-124} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={nc(C.navy, BRAND.haze)}>VIOLATION #{n}</text>
+      <line x1={-130} y1={-96} x2={130} y2={-96} stroke={nc(C.navy, BRAND.haze)} strokeWidth={3} strokeDasharray="10 8" />
+      <text x={0} y={-40} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={nc(C.ink, BRAND.starlight)}>SIDEWALK</text>
+      <text x={0} y={2} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={nc(C.ink, BRAND.starlight)}>NOT CLEARED</text>
+      <text x={0} y={120} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={96} fill={nc(C.coral, BRAND.sunPink)}>${amount}</text>
+      <text x={0} y={190} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={24} fill={nc(C.navy, BRAND.haze)}>NEW YORK CITY</text>
     </g>
   );
 };
@@ -217,7 +217,7 @@ const SceneC: React.FC<{t: number}> = ({t}) => {
           </g>
           {stars > 0 && [0, 1, 2].map((k) => {
             const a = t * 6 + (k * Math.PI * 2) / 3;
-            return <text key={k} x={nx + 150 + Math.cos(a) * 60} y={SW - 10 + Math.sin(a) * 20} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={40} fill={BRAND.cyan}>*</text>;
+            return <text key={k} x={nx + 150 + Math.cos(a) * 60} y={SW - 10 + Math.sin(a) * 20} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={40} fill={nc(C.teal, BRAND.cyan)}>*</text>;
           })}
         </Facade>
         <Flakes t={t} n={150} />
@@ -287,7 +287,7 @@ const SceneE: React.FC<{t: number}> = ({t}) => {
         })}
         <g>
           <line x1={jx + 30} y1={gy - 200} x2={jx + 120} y2={gy - 6} stroke={C.ink} strokeWidth={7} strokeLinecap="round" />
-          <path d={`M ${jx + 96} ${gy - 8} L ${jx + 160} ${gy - 8} L ${jx + 150} ${gy - 40} L ${jx + 104} ${gy - 40} Z`} fill={BRAND.cyan} stroke={C.ink} strokeWidth={4} />
+          <path d={`M ${jx + 96} ${gy - 8} L ${jx + 160} ${gy - 8} L ${jx + 150} ${gy - 40} L ${jx + 104} ${gy - 40} Z`} fill={nc(C.teal, BRAND.cyan)} stroke={C.ink} strokeWidth={4} />
         </g>
         <Person x={jx} y={gy + 40} s={0.42} face={1} walk={t * 6} look={JONAS} expr="happy" pose="reach" poseK={0.7} />
         <Flakes t={t} n={40} />
@@ -331,9 +331,9 @@ const BigHook: React.FC<{t: number}> = ({t}) => {
   const breathe = 1 + 0.015 * Math.sin(t * 5);
   return (
     <div style={{position: 'absolute', left: 40, width: 1000, top: 1236, display: 'flex', justifyContent: 'center', opacity: o}}>
-      <div style={{background: 'rgba(14,10,28,0.94)', border: '3px solid #3A2C6E', borderRadius: 26, boxShadow: '0 0 40px rgba(176,92,255,0.38)', padding: '24px 30px 28px', textAlign: 'center', transform: `scale(${breathe})`}}>
-        <div style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 56, lineHeight: '68px', color: BRAND.starlight, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>How snow became</div>
-        <div style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 60, lineHeight: '80px', whiteSpace: 'nowrap', textTransform: 'uppercase', backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(176,92,255,0.6))'}}>$500 in fines.</div>
+      <div style={{background: nc(C.white, 'rgba(14,10,28,0.94)'), border: nc(`6px solid ${C.ink}`, '3px solid #3A2C6E'), borderRadius: 26, boxShadow: nc(`9px 9px 0 ${C.ink}`, '0 0 40px rgba(176,92,255,0.38)'), padding: '24px 30px 28px', textAlign: 'center', transform: `scale(${breathe})`}}>
+        <div style={{fontFamily: nc(FONT.sans, FONT.display), fontWeight: nc('900', '800') as any, fontSize: 56, lineHeight: '68px', color: nc(C.ink, BRAND.starlight), textTransform: 'uppercase', whiteSpace: 'nowrap'}}>How snow became</div>
+        <div style={{fontWeight: 900, fontSize: 60, lineHeight: '80px', whiteSpace: 'nowrap', textTransform: 'uppercase', ...(LOOK === 'neon' ? {fontFamily: FONT.display, backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(176,92,255,0.6))'} : {fontFamily: FONT.sans, color: C.coral})}}>$500 in fines.</div>
       </div>
     </div>
   );

@@ -66,8 +66,10 @@ export const SeriesPill: React.FC<{part: number; op?: number; label?: string}> =
       </div>
     );
   }
+  // paper look (back for stories since 30 Nov 2026, user): the round channel icon still starts the row
   return (
-    <div style={{position: 'absolute', left: 56, top: 200, display: 'flex', gap: 12, opacity: op}}>
+    <div style={{position: 'absolute', left: 48, top: 196, display: 'flex', alignItems: 'center', gap: 12, opacity: op}}>
+      {label && <div style={{width: 76, height: 76, borderRadius: 38, background: BRAND.void}}><Img src={staticFile('sh-icon.svg')} style={{width: 76, height: 76}} /></div>}
       <div style={{background: C.navy, color: C.paper, ...lf, fontSize: 30, padding: '10px 18px 12px', borderRadius: 999, border: `5px solid ${C.ink}`}}>IS THIS A BUSINESS?</div>
       <div style={{background: C.gold, color: C.ink, ...lf, fontSize: 30, padding: '10px 18px 12px', borderRadius: 999, border: `5px solid ${C.ink}`}}>{label ?? `PART ${part}`}</div>
     </div>
@@ -97,7 +99,7 @@ export const Counter: React.FC<{value: number; bump: number; label?: string; op?
     ? {fontFamily: FONT.mono, fontWeight: 700, fontSize: 88, lineHeight: '92px', letterSpacing: '-0.02em',
        ...(solid ? {color} : {backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}),
        filter: `drop-shadow(0 0 14px ${solid ? color + '88' : 'rgba(176,92,255,0.55)'})`}
-    : {fontFamily: FONT.sans, fontWeight: 900, fontSize: 92, lineHeight: '92px', color, letterSpacing: '-0.03em'};
+    : {fontFamily: FONT.sans, fontWeight: 900, fontSize: `${prefix}${Math.round(value).toLocaleString('en-US')}`.length > 6 ? 72 : 92, lineHeight: '92px', color, letterSpacing: '-0.03em'};
   return (
     <div style={{position: 'absolute', right: 52, top: 192, textAlign: 'right', opacity: op}}>
       <div style={{...lf, fontSize: NEON ? 26 : 28, color: NEON ? BRAND.haze : C.ink, letterSpacing: NEON ? '0.2em' : 2}}>{label}</div>

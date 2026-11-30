@@ -26,14 +26,14 @@ export const Car: React.FC<{x: number; y: number; s?: number; col: string; face?
   );
   return (
     <g transform={`translate(${x},${y}) scale(${s * face},${s})`}>
-      {glow > 0 && <ellipse cx={0} cy={-70} rx={190} ry={90} fill={BRAND.cyan} opacity={0.18 * glow} />}
+      {glow > 0 && <ellipse cx={0} cy={-70} rx={190} ry={90} fill={nc(C.teal, BRAND.cyan)} opacity={0.18 * glow} />}
       <path d="M -160 -40 L -160 -88 Q -150 -112 -110 -116 L -70 -118 L -30 -170 L 80 -170 L 120 -118 L 150 -112 Q 168 -104 168 -80 L 168 -40 Z" fill={col} stroke={C.ink} strokeWidth={OW / s} strokeLinejoin="round" />
       <path d="M -54 -122 L -24 -160 L 22 -160 L 22 -122 Z" fill={C.glass} stroke={C.ink} strokeWidth={4 / s} />
       <path d="M 34 -122 L 34 -160 L 74 -160 L 104 -122 Z" fill={C.glass} stroke={C.ink} strokeWidth={4 / s} />
-      <rect x={-166} y={-74} width={20} height={12} rx={3} fill={BRAND.starlight} opacity={0.8} />
+      <rect x={-166} y={-74} width={20} height={12} rx={3} fill={nc(C.ink, BRAND.starlight)} opacity={0.8} />
       {ticket > 0 && (
         <g transform={`translate(-30,-138) scale(${ticket})`}>
-          <rect x={-18} y={-16} width={36} height={30} rx={3} fill={BRAND.night} stroke={BRAND.sunPink} strokeWidth={4} />
+          <rect x={-18} y={-16} width={36} height={30} rx={3} fill={nc(C.white, BRAND.night)} stroke={nc(C.coral, BRAND.sunPink)} strokeWidth={4} />
         </g>
       )}
       {wheel(-100)}{wheel(100)}
@@ -48,16 +48,16 @@ const Sweeper: React.FC<{x: number; y: number; s?: number; t: number}> = ({x, y,
     <g transform={`translate(${x},${y}) scale(${s})`}>
       {Array.from({length: 14}, (_, i) => {
         const ph = (t * 3 + i / 14) % 1;
-        return <circle key={i} cx={-30 - ph * 120} cy={-20 - 50 * ph * (1 - ph) * 4 * rnd(i)} r={5} fill={BRAND.cyan} opacity={0.7 * (1 - ph)} />;
+        return <circle key={i} cx={-30 - ph * 120} cy={-20 - 50 * ph * (1 - ph) * 4 * rnd(i)} r={5} fill={nc(C.teal, BRAND.cyan)} opacity={0.7 * (1 - ph)} />;
       })}
       <rect x={60} y={-250} width={300} height={190} rx={18} fill={C.metal} stroke={C.ink} strokeWidth={OW} />
-      <rect x={60} y={-150} width={300} height={16} fill={BRAND.mint} opacity={0.85} />
+      <rect x={60} y={-150} width={300} height={16} fill={nc(C.teal, BRAND.mint)} opacity={0.85} />
       <path d="M 0 -60 L 0 -210 Q 0 -240 30 -240 L 80 -240 L 80 -60 Z" fill={C.wallDark} stroke={C.ink} strokeWidth={OW} />
       <rect x={14} y={-226} width={52} height={64} rx={6} fill={C.glass} stroke={C.ink} strokeWidth={4} />
-      <rect x={140} y={-282} width={46} height={32} rx={8} fill={BRAND.sunPink} opacity={flash} stroke={C.ink} strokeWidth={4} />
+      <rect x={140} y={-282} width={46} height={32} rx={8} fill={nc(C.coral, BRAND.sunPink)} opacity={flash} stroke={C.ink} strokeWidth={4} />
       <g transform={`translate(30,-30) rotate(${t * 720})`}>
-        <circle r={36} fill={C.wall} stroke={BRAND.cyan} strokeWidth={5} />
-        {Array.from({length: 8}, (_, i) => <line key={i} x1={0} y1={0} x2={Math.cos(i * 0.785) * 36} y2={Math.sin(i * 0.785) * 36} stroke={BRAND.cyan} strokeWidth={4} />)}
+        <circle r={36} fill={C.wall} stroke={nc(C.teal, BRAND.cyan)} strokeWidth={5} />
+        {Array.from({length: 8}, (_, i) => <line key={i} x1={0} y1={0} x2={Math.cos(i * 0.785) * 36} y2={Math.sin(i * 0.785) * 36} stroke={nc(C.teal, BRAND.cyan)} strokeWidth={4} />)}
       </g>
       {[120, 300].map((cx) => <circle key={cx} cx={cx} cy={-34} r={34} fill={C.ink} />)}
     </g>
@@ -82,8 +82,8 @@ const Street: React.FC<{t: number; children?: React.ReactNode}> = ({t, children}
     {[60, 300, 540, 780, 1020].map((x) => <rect key={x} x={x - 50 + ((-t * 0) % 1)} y={GROUND + 150} width={100} height={12} rx={6} fill={C.floorLine} />)}
     {/* the sign */}
     <line x1={880} y1={GROUND - 120} x2={880} y2={GROUND - 520} stroke={C.ink} strokeWidth={9} />
-    <rect x={768} y={GROUND - 700} width={224} height={190} rx={10} fill={C.white} stroke={BRAND.sunPink} strokeWidth={6} />
-    <text x={880} y={GROUND - 650} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={30} fill={BRAND.sunPink}>NO PARKING</text>
+    <rect x={768} y={GROUND - 700} width={224} height={190} rx={10} fill={C.white} stroke={nc(C.coral, BRAND.sunPink)} strokeWidth={6} />
+    <text x={880} y={GROUND - 650} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={30} fill={nc(C.coral, BRAND.sunPink)}>NO PARKING</text>
     <text x={880} y={GROUND - 604} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={30} fill={C.ink}>TUESDAY</text>
     <text x={880} y={GROUND - 560} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={28} fill={C.ink}>9-10:30 AM</text>
     {children}
@@ -123,14 +123,14 @@ const Ticket: React.FC<{t: number; at: number; x: number; y: number; rot?: numbe
   const sq = 1 + 0.12 * Math.max(0, 1 - Math.abs(t - at) / 0.08);
   return (
     <g transform={`translate(${lerp(x + 700, x, k)},${lerp(y - 300, y, k)}) rotate(${lerp(rot + 50, rot, k)}) scale(${s * sq})`}>
-      <rect x={-170} y={-230} width={340} height={460} rx={14} fill={BRAND.night} stroke={BRAND.sunPink} strokeWidth={9} style={{filter: 'drop-shadow(0 0 22px rgba(255,90,223,0.45))'}} />
-      <text x={0} y={-160} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={BRAND.haze}>PARKING</text>
-      <text x={0} y={-124} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={BRAND.haze}>VIOLATION</text>
-      <line x1={-130} y1={-96} x2={130} y2={-96} stroke={BRAND.haze} strokeWidth={3} strokeDasharray="10 8" />
-      <text x={0} y={-40} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={BRAND.starlight}>STREET</text>
-      <text x={0} y={2} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={BRAND.starlight}>CLEANING</text>
-      <text x={0} y={120} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={96} fill={BRAND.sunPink}>$65</text>
-      <text x={0} y={190} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={24} fill={BRAND.haze}>NEW YORK CITY</text>
+      <rect x={-170} y={-230} width={340} height={460} rx={14} fill={nc(C.white, BRAND.night)} stroke={nc(C.coral, BRAND.sunPink)} strokeWidth={9} style={{filter: LOOK === 'neon' ? 'drop-shadow(0 0 22px rgba(255,90,223,0.45))' : undefined}} />
+      <text x={0} y={-160} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={nc(C.navy, BRAND.haze)}>PARKING</text>
+      <text x={0} y={-124} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={26} fill={nc(C.navy, BRAND.haze)}>VIOLATION</text>
+      <line x1={-130} y1={-96} x2={130} y2={-96} stroke={nc(C.navy, BRAND.haze)} strokeWidth={3} strokeDasharray="10 8" />
+      <text x={0} y={-40} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={nc(C.ink, BRAND.starlight)}>STREET</text>
+      <text x={0} y={2} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={34} fill={nc(C.ink, BRAND.starlight)}>CLEANING</text>
+      <text x={0} y={120} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={96} fill={nc(C.coral, BRAND.sunPink)}>$65</text>
+      <text x={0} y={190} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={24} fill={nc(C.navy, BRAND.haze)}>NEW YORK CITY</text>
     </g>
   );
 };
@@ -194,7 +194,7 @@ const SceneC: React.FC<{t: number}> = ({t}) => {
         </g>
       </g>
       <g transform="translate(540,1330)">
-        <text x={0} y={0} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={30} fill={BRAND.haze}>{`LAP ${Math.min(3, Math.floor(u) + 1)} · ${mins} MIN · NO SPOT`}</text>
+        <text x={0} y={0} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={30} fill={nc(C.navy, BRAND.haze)}>{`LAP ${Math.min(3, Math.floor(u) + 1)} · ${mins} MIN · NO SPOT`}</text>
       </g>
     </svg>
   );
@@ -213,11 +213,11 @@ const SceneD: React.FC<{t: number}> = ({t}) => {
         return (
           <g key={mo}>
             <rect x={x} y={y} width={250} height={170} rx={14} fill={C.white} stroke={C.ink} strokeWidth={4} style={{filter: LOOK === 'neon' ? 'drop-shadow(0 0 10px rgba(176,92,255,0.3))' : undefined}} />
-            <text x={x + 20} y={y + 44} fontFamily={FONT.mono} fontWeight={700} fontSize={30} fill={BRAND.haze}>{mo}</text>
+            <text x={x + 20} y={y + 44} fontFamily={FONT.mono} fontWeight={700} fontSize={30} fill={nc(C.navy, BRAND.haze)}>{mo}</text>
             {k > 0 && (
               <g transform={`translate(${x + 160},${y + 100}) rotate(${-8 + 16 * rnd(i)}) scale(${k})`}>
-                <rect x={-62} y={-44} width={124} height={88} rx={8} fill={BRAND.night} stroke={BRAND.sunPink} strokeWidth={5} />
-                <text x={0} y={16} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={40} fill={BRAND.sunPink}>$65</text>
+                <rect x={-62} y={-44} width={124} height={88} rx={8} fill={nc(C.white, BRAND.night)} stroke={nc(C.coral, BRAND.sunPink)} strokeWidth={5} />
+                <text x={0} y={16} textAnchor="middle" fontFamily={FONT.mono} fontWeight={700} fontSize={40} fill={nc(C.coral, BRAND.sunPink)}>$65</text>
               </g>
             )}
           </g>
@@ -284,9 +284,9 @@ const BigHook: React.FC<{t: number}> = ({t}) => {
   const breathe = 1 + 0.015 * Math.sin(t * 5);
   return (
     <div style={{position: 'absolute', left: 40, width: 1000, top: 1236, display: 'flex', justifyContent: 'center', opacity: o}}>
-      <div style={{background: 'rgba(14,10,28,0.94)', border: '3px solid #3A2C6E', borderRadius: 26, boxShadow: '0 0 40px rgba(176,92,255,0.38)', padding: '24px 30px 28px', textAlign: 'center', transform: `scale(${breathe})`}}>
-        <div style={{fontFamily: FONT.display, fontWeight: 800, fontSize: 50, lineHeight: '62px', color: BRAND.starlight, textTransform: 'uppercase', whiteSpace: 'nowrap'}}>How one parking spot</div>
-        <div style={{fontFamily: FONT.display, fontWeight: 900, fontSize: 66, lineHeight: '84px', whiteSpace: 'nowrap', textTransform: 'uppercase', backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(176,92,255,0.6))'}}>became $780.</div>
+      <div style={{background: nc(C.white, 'rgba(14,10,28,0.94)'), border: nc(`6px solid ${C.ink}`, '3px solid #3A2C6E'), borderRadius: 26, boxShadow: nc(`9px 9px 0 ${C.ink}`, '0 0 40px rgba(176,92,255,0.38)'), padding: '24px 30px 28px', textAlign: 'center', transform: `scale(${breathe})`}}>
+        <div style={{fontFamily: nc(FONT.sans, FONT.display), fontWeight: nc('900', '800') as any, fontSize: 50, lineHeight: '62px', color: nc(C.ink, BRAND.starlight), textTransform: 'uppercase', whiteSpace: 'nowrap'}}>How one parking spot</div>
+        <div style={{fontWeight: 900, fontSize: 66, lineHeight: '84px', whiteSpace: 'nowrap', textTransform: 'uppercase', ...(LOOK === 'neon' ? {fontFamily: FONT.display, backgroundImage: BRAND.gradient, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 14px rgba(176,92,255,0.6))'} : {fontFamily: FONT.sans, color: C.coral})}}>became $780.</div>
       </div>
     </div>
   );

@@ -72,8 +72,9 @@ const NEON: typeof PAPER = {
 };
 
 export type Look = 'neon' | 'paper';
-/** The series look. 'neon' for every new video since 28 Nov 2026 (brand rule); 'paper' only to re-render old parts. */
-export const LOOK: Look = 'neon';
+/** The series look. 30 Nov 2026 (user): "neon is best for math videos, but for stories it's not that good", so the
+ *  Business series is back in 'paper' (it held 2-3x better at 10 s than neon). 'neon' renders the 28-30 Nov cases. */
+export const LOOK: Look = 'paper';
 export const C = LOOK === 'neon' ? NEON : PAPER;
 export const C_PAPER = PAPER;
 /** A colour that only exists in one scene: nc(paperHex, neonHex). Never hard-code a hex without it. */

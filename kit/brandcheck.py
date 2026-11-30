@@ -7,6 +7,10 @@ Every check must PASS (exit code 0). Rules: brand/README.md.
   B2 icon      the round brand icon is on screen at its place (top right, or top left in a series row)
   B3 palette   no large areas in colours outside the brand palette (old gold, warm paper, browns, greens)
   B4 loop      the last frame hands back to frame 0 (seamless loop, VIEWS.md V6)
+
+Since 30 Nov 2026 (user): the Neon Eclipse look is for maths/tech/science explainers. Stories (the Business series,
+back in the warm paper look) and the daily trend experiment may use other styles: run them with --style free
+(icon + loop only).
 """
 import argparse
 import colorsys
@@ -77,18 +81,26 @@ def ncc(a, b):
     return float((a * b).sum() / d) if d > 0 else 0.0
 
 
+def disc_mask(size):
+    yy, xx = np.mgrid[0:size, 0:size]
+    c = (size - 1) / 2
+    return (xx - c) ** 2 + (yy - c) ** 2 <= (0.46 * size) ** 2
+
+
 def check_icon(frames):
+    """Template match inside the icon's round disc only, so the icon is found on any background (neon or paper)."""
     best = 0.0
     for f in frames:
         L = lum(f)
         for x, y, s in ICON_SPOTS:
-            tpl = icon_template(s)
+            m = disc_mask(s)
+            tpl = icon_template(s)[m]
             for dy in range(-14, 15, 2):
                 for dx in range(-14, 15, 2):
                     x0, y0 = x + dx, y + dy
                     if x0 < 0 or y0 < 0 or x0 + s > B.W or y0 + s > B.H:
                         continue
-                    best = max(best, ncc(L[y0:y0 + s, x0:x0 + s], tpl))
+                    best = max(best, ncc(L[y0:y0 + s, x0:x0 + s][m], tpl))
     return best >= 0.55, f"icon match {best:.2f} (min 0.55)"
 
 
@@ -118,13 +130,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--no-loop", action="store_true", help="skip B4 (only for formats the user exempted)")
+    ap.add_argument("--style", choices=["neon", "free"], default="neon",
+                    help="neon = Neon Eclipse explainers (all checks). free = stories (Business series, paper look) and "
+                         "trend experiments in other styles (user, 30 Nov 2026): B1 ground and B3 palette are skipped, "
+                         "the icon (B2) and the seamless loop (B4) still apply")
     a = ap.parse_args()
     dur = probe_duration(a.video)
     times = [0.0, dur * 0.25, dur * 0.5, dur * 0.75]
     frames = [frame_at(a.video, t) for t in times]
-    results = [("B1 ground", *check_ground(frames)),
-               ("B2 icon", *check_icon(frames[:3])),
-               ("B3 palette", *check_palette(frames))]
+    if a.style == "free":
+        results = [("B2 icon", *check_icon(frames[:3]))]
+    else:
+        results = [("B1 ground", *check_ground(frames)),
+                   ("B2 icon", *check_icon(frames[:3])),
+                   ("B3 palette", *check_palette(frames))]
     if not a.no_loop:
         results.append(("B4 loop", *check_loop(frames[0], last_frame(a.video, dur))))
     failed = False
