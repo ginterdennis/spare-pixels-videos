@@ -1,5 +1,7 @@
 # Views playbook (27 Nov 2026): getting one video past 50,000 views
 
+> **30 Nov 2026 (user): under 5,000 views is not acceptable. Every video is judged against 5k in 48 h; report runs every 2 days set actions that the loop carries out (GROWTH.md "Reports and actions").**
+
 The user asked on 27 Nov 2026 to optimise every video for views, with a target of 50,000+ views on a video. **Views are now the main goal.** Followers are still counted (the 10k stop condition stays), but every decision about what to make is judged by views first. Read this before making any video. It sits on top of HOOKS.md (first 3 seconds) and GROWTH.md (cadence and series rules).
 
 ## Why videos stall at ~300 views
@@ -46,7 +48,7 @@ The old hook rule H4 ("first payoff by 3 s") lifted the 3-second hold but built 
 | V5 | **18-24 s.** 022 held at 27 s, but each second cut raises the full-watch rate. End on a frame that hands back to frame 0 so replays happen. |
 | V6 | **No asks (user, 27 Nov evening, hard rule).** Never ask viewers to like, share, follow, save or send a video: not on screen, not in the voiceover, not in the caption. The user: "That's basically begging. We don't do that." Instead every video loops seamlessly back to frame 0 for rewatches (see "The 041 playbook", point 8). A comment question is still allowed. |
 | V7 | **Plain, short English on screen.** Max 6 words per line, everyday words, numbers as digits. On 7 of the 16 For You videos with country data, 58-84% of viewers were in Germany or Austria, so many first viewers read English as a second language. |
-| V8 | **Mix: 2 open-question stories a day on TikTok.** Business case openers at 12:55 and 20:25 (never back to back: the 16:25 slot sits between them). **16:25 = the daily current-affairs explainer since 28 Nov (user, 27 Nov; GROWTH.md "Daily current-affairs explainer")**; it is the day's explore slot. Explore videos follow V1 too: one question per video, the answer at the end. |
+| V8 | **(30 Nov, user: replaced by 1 trend experiment 12:55 + 1 explainer 16:25 + 1 Business case 20:25 a day; GROWTH.md top.) Old rule: 2 open-question stories a day on TikTok.** Business case openers at 12:55 and 20:25 (never back to back: the 16:25 slot sits between them). **16:25 = the daily current-affairs explainer since 28 Nov (user, 27 Nov; GROWTH.md "Daily current-affairs explainer")**; it is the day's explore slot. Explore videos follow V1 too: one question per video, the answer at the end. |
 
 ## The 041 playbook (user, 27 Nov: "Wow, it's so good." Keep doing this.)
 What 041 "P vs NP" (v2, `tests/041-p-vs-np/`, `videos/041-p-vs-np.mp4`) did differently from the earlier videos. Use it for every explainer and current-affairs video, and take from it for every voiced video.

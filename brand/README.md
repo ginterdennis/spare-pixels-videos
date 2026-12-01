@@ -1,5 +1,7 @@
 # Sigmoid Horizon: brand rules for every video (since 28 Nov 2026)
 
+> **30 Nov 2026 (user): "We don't have to stay with this neon style. It's best for math videos, but when it comes to stories, it's not that good."** The Neon Eclipse look below is now for the maths/tech/science/energy explainers. The "Is this a business?" series is back in the warm paper look (`LOOK = 'paper'`), and the daily trend video tries other styles (one per video). Every video keeps the round channel icon and the seamless loop; non-neon videos pass `python3 kit/brandcheck.py <file> --style free` (icon + loop). The rules below apply in full to neon videos.
+
 The account is now **Sigmoid Horizon** (formerly spare.pixels), with the tagline "The shape of what's next." The user picked the **Neon Eclipse** logo and asked on 28 Nov 2026 that **all future videos stay in that style**. This file is the binding spec for videos. `kit/brandcheck.py` enforces the basics, and the video can't be scheduled until it passes.
 
 - Full brand book (voice, logo rules, colours, type, motion, safe zones): design system "Sigmoid Horizon", https://claude.ai/artifact/PTiYzXYNhYDdL9zgrxrLk6
