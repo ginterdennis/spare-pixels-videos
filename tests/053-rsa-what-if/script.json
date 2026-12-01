@@ -1,0 +1,18 @@
+{
+  "title": "Is your bank's lock broken? (what if)",
+  "lines": [
+    {"id": "L01", "text": "A rumor says AI just broke the lock on your bank account."},
+    {"id": "L02", "text": "It spread so fast, Germany's cyber agency started checking."},
+    {"id": "N03", "text": "There's no proof yet. But what if it's true?"},
+    {"id": "L03", "text": "That lock is called RSA. It guards your bank, your email, your online shopping."},
+    {"id": "L04", "text": "Multiplying two giant prime numbers? Easy."},
+    {"id": "L05", "text": "Working backwards to find them? One normal computer would need longer than the age of the universe."},
+    {"id": "N06", "text": "Now imagine an AI found a shortcut that does it in minutes."},
+    {"id": "N07", "text": "First, fake websites. Scammers could pose as your bank, and your browser would still show the lock."},
+    {"id": "N08", "text": "Fake updates. Your laptop or phone could install malware that looks officially signed."},
+    {"id": "N09", "text": "Fake emails that pass security checks, from almost any company's address."},
+    {"id": "N10", "text": "And some old messages hackers recorded years ago could suddenly be opened."},
+    {"id": "N11", "text": "The fix already exists: new quantum-safe locks. But swapping every lock on the internet takes years."},
+    {"id": "L12", "text": "So, is your bank's lock broken? Nobody has shown that. But the next rumor will sound just like this."}
+  ]
+}
