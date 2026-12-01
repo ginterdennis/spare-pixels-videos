@@ -1,8 +1,10 @@
 # Views playbook (27 Nov 2026): getting one video past 50,000 views
 
+> **GOAL since 1 Dec 2026 (user): 1,000,000 TikTok views per rolling 30 days (~33,000 a day); 50,000 on a single video; every video past 5,000 in 48 h. Followers later** ("what I care about first is getting to the people ... And then I can focus on followers"). Every choice of topic, hook, length, style, format and time serves views; consistency for its own sake is no reason (user: "Who cares?"). A video past 5,000 gets 2-3 new videos on the same hook pattern within 48 h. Baseline 1 Dec: 17,608 TikTok views in 30 days (1.8% of the goal); every TikTok since 25 Nov stopped at ~260-290 (the first test batch). Scoreboard method: GROWTH.md top.
+
 > **30 Nov 2026 (user): under 5,000 views is not acceptable. Every video is judged against 5k in 48 h; report runs every 2 days set actions that the loop carries out (GROWTH.md "Reports and actions").**
 
-The user asked on 27 Nov 2026 to optimise every video for views, with a target of 50,000+ views on a video. **Views are now the main goal.** Followers are still counted (the 10k stop condition stays), but every decision about what to make is judged by views first. Read this before making any video. It sits on top of HOOKS.md (first 3 seconds) and GROWTH.md (cadence and series rules).
+The user asked on 27 Nov 2026 to optimise every video for views, with a target of 50,000+ views on a video. **Views are now the main goal.** Followers are still counted (the 10k stop condition was dropped on 1 Dec), but every decision about what to make is judged by views first. Read this before making any video. It sits on top of HOOKS.md (first 3 seconds) and GROWTH.md (cadence and series rules).
 
 ## Why videos stall at ~300 views
 Distribution is not the problem: every TikTok since 23 Nov reached For You (99-100%). Each one gets TikTok's first test batch of roughly 300 people, and only a video that holds that batch gets the next one. 022 is the only one that did (7,127 views).
