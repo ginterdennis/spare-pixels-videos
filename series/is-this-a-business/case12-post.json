@@ -1,0 +1,38 @@
+{
+ "file": "videos/062-biz-case12-dead-batteries.mp4",
+ "hook": "How the cold killed 12 cars.",
+ "reveal_s": 1.4,
+ "length_s": 20.73,
+ "thumbnail_offset_ms": 300,
+ "voiced": true,
+ "tiktok_title": "How the cold killed 12 cars",
+ "tiktok_text": "How the cold killed 12 cars. 🥶\nAAA says a car battery loses about 35% of its strength at 32°F and about 60% at 0°F. A jump-start without roadside coverage costs about $50-$100 (State Farm). The 2-hour wait, the 12 cars and Jonas's $15 a car are the story.\nIs this a business? Comment YES or NO 👇\n#isthisabusiness #businessidea #sidehustle #carbattery #winter",
+ "ig_text": "How the cold killed 12 cars. 🥶\nAAA says a car battery loses about 35% of its strength at 32°F and about 60% at 0°F. A jump-start without roadside coverage costs about $50-$100 (State Farm). The 2-hour wait, the 12 cars and Jonas's $15 a car are the story.\nIs this a business? Comment YES or NO 👇\n#isthisabusiness #businessidea #sidehustle #carbattery #winter",
+ "youtube_title": "How the cold killed 12 cars (Is this a business?)",
+ "youtube_text": "How the cold killed 12 cars.\nAAA: a car battery loses about 35% of its strength at 32°F and about 60% at 0°F. A jump-start without roadside coverage costs about $50-$100 (State Farm). The 2-hour wait, the 12 cars and Jonas's $15 a car are the story.\nIs this a business? YES or NO\n#isthisabusiness #businessidea #sidehustle #carbattery #shorts",
+ "youtube_category": "27",
+ "facts": [
+  {
+   "fact": "At 32°F a car battery loses about 35% of its strength; at 0°F about 60% (AAA Automotive Research Center). Used as: 'In this cold, a battery loses 60 percent of its power', with OUTSIDE 0°F on screen.",
+   "source": "AAA Oregon/Idaho, 'Temperatures Are Dropping & So Is Your Car's Battery Power'",
+   "url": "https://info.oregon.aaa.com/winter-battery-preparation/"
+  },
+  {
+   "fact": "A jump-start without roadside coverage costs about $50-$100 (estimate; varies by place, time and provider). Used as the receipt row 'Roadside, no plan $50-$100'.",
+   "source": "State Farm Simple Insights, 'How roadside assistance coverage may save you money'",
+   "url": "https://www.statefarm.com/simple-insights/auto-and-vehicles/how-roadside-assistance-coverage-may-save-you-money"
+  },
+  {
+   "fact": "Fiction (Jonas's story): the 2-hour roadside wait, 7:05/7:30/8:00 AM, the 12 dead cars on his street, Jonas's $15 a car and $180 a cold morning.",
+   "source": "story",
+   "url": ""
+  }
+ ],
+ "checks": [
+  "hookcheck --hook \"How the cold killed 12 cars.\" --reveal 1.4: PASS H1 6 words, PASS H2 motion 13.8/14.5/61.0, PASS H3 peak -1.6 dB, PASS H4 reveal 1.4 s, PASS H6 luma std 50",
+  "brandcheck --style free: PASS B2 icon match 0.98, PASS B4 loop first vs last frame 3.6 (max 14); all passed",
+  "A8 captions vs Whisper on the final narration track: 54 of 55 words matched, mean |offset| 0.029 s (verify_caps_c12.py)",
+  "Loudness -14.7 LUFS integrated; audio AAC 48 kHz; 1080x1920 30 fps H.264, 20.73 s"
+ ],
+ "notes": "isAiGenerated true (voice A+). No ask anywhere in the video or voice; the YES/NO question is only in the captions. Frame 0 has no comment question. YouTube category 27 (Business)."
+}

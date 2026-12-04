@@ -1,0 +1,22 @@
+{
+ "file": "videos/063-closest-black-hole.mp4",
+ "hook": "SPOT THE BLACK HOLE.",
+ "reveal_s": 1.48,
+ "length_s": 25.5,
+ "thumbnail_offset_ms": 300,
+ "voiced": true,
+ "topic_tag": "SCIENCE",
+ "tiktok_title": "Spot the black hole",
+ "tiktok_text": "Spot the black hole. 🔭\n\nOn Wed Dec 2, ESA's Gaia mission released its biggest star map yet (Data Release 4): nearly 2 billion stars tracked and 23 new \"sleeping\" (dormant) black holes, found because the stars circling them wobble. The closest, Gaia BH21, is about 650 light-years away (old record: Gaia BH1, about 1,560). It weighs about 10 Suns, and its event horizon is about 37 miles across. ESA calls it \"still safely distant\".\n\nThe telescope view and the galaxy map are drawings, not Gaia images, and the wobble is hugely exaggerated. The glow stick is just an analogy: gravity, not a string, holds the star. Sources: ESA, University of Cambridge, EarthSky.\n\nDid you spot it before the end? YES or NO 👇\n\n#blackhole #space #astronomy #science #learnontiktok",
+ "ig_text": "Spot the black hole. 🔭\n\nOn Wed Dec 2, ESA's Gaia mission released its biggest star map yet (Data Release 4): nearly 2 billion stars tracked and 23 new \"sleeping\" (dormant) black holes, found because the stars circling them wobble. The closest, Gaia BH21, is about 650 light-years away (old record: Gaia BH1, about 1,560). It weighs about 10 Suns, and its event horizon is about 37 miles across. ESA calls it \"still safely distant\".\n\nThe telescope view and the galaxy map are drawings, not Gaia images, and the wobble is hugely exaggerated. The glow stick is just an analogy: gravity, not a string, holds the star. Sources: ESA, University of Cambridge, EarthSky.\n\nDid you spot it before the end? YES or NO 👇\n\n#blackhole #space #astronomy #science #gaia",
+ "youtube_title": "Spot the black hole: the closest one ever found is 650 light-years away",
+ "youtube_text": "Spot the black hole.\nESA's Gaia Data Release 4 (Dec 2, 2026) found 23 new dormant black holes by watching stars circle nothing visible. The closest, Gaia BH21, is about 650 light-years away and weighs about 10 Suns (event horizon about 37 miles wide).\nThe telescope view is a drawing with the wobble exaggerated; the glow stick is an analogy. Sources: ESA, University of Cambridge.\nDid you spot it before the end?\n#blackhole #space #astronomy #science #shorts",
+ "youtube_category": "28",
+ "checks": {
+  "hookcheck": "python3 kit/hookcheck.py videos/063-closest-black-hole.mp4 --hook \"SPOT THE BLACK HOLE.\" --reveal 1.48: PASS H1 4 words | PASS H2 motion 6.3, 5.2, 24.8 | PASS H3 peak -2.9 dB | PASS H4 reveal 1.5 s | PASS H6 luma std 45",
+  "brandcheck": "python3 kit/brandcheck.py videos/063-closest-black-hole.mp4: PASS B1 border 0.01 | PASS B2 icon 1.00 | PASS B3 off-brand 0.0% | PASS B4 loop diff 2.1 | all passed",
+  "whisper_final_mix": "every line heard as written",
+  "loudness": "-14.7 LUFS integrated, AAC 48 kHz"
+ },
+ "notes": "NEWS series, voice A+ (isAiGenerated true on TikTok, IG and YouTube). Story: ESA Gaia DR4 (Dec 2, 2026). Facts and sources: tests/063-closest-black-hole/README.md."
+}

@@ -1,0 +1,26 @@
+{
+  "file": "videos/064-which-one-falls.mp4",
+  "hook": "Which one falls?",
+  "reveal_s": 0.94,
+  "answer_s": 14.11,
+  "length_s": 15.0,
+  "thumbnail_offset_ms": 300,
+  "voiced": false,
+  "style": "blueprint (cyanotype drafting sheet: white line drawing, dimensions, section hatch, red-pencil markup)",
+  "variable": "language-free (no voice, 3 English words on screen, numbers otherwise) + payoff on the loop point (answer at 14.11 of 15.0 s, the stack leaves the frame at 14.9 s and its crash is the frame-0 hit) + new style: blueprint",
+  "trend": "Kung Fu Fighting bottle stack (newengen TikTok Trends December 2026, updated Dec 1): take turns stacking until it stands or topples",
+  "series": "TREND",
+  "isAiGenerated": false,
+  "tiktok_title": "Which one falls?",
+  "tiktok_text": "Which one falls? 🧱\nStandard 8-inch bricks, each one 3/4 inch further out than the one below. Real statics, no tricks.\nWhich number did you pick? 👇\n#physics #satisfying #engineering #brainteaser #stackingchallenge",
+  "ig_text": "Which one falls? 🧱\nStandard 8-inch bricks, each one 3/4 inch further out than the one below. Real statics, no tricks.\nWhich number did you pick? 👇\n#physics #satisfying #engineering #brainteaser #stackingchallenge",
+  "youtube_title": "Which Brick Makes the Tower Fall? Pick a Number Before It Tips",
+  "youtube_text": "Which one falls?\nStandard 8-inch bricks, each one 3/4 inch further out than the one below. It stands as long as the stack's center of mass is still over the table edge.\nWhich number did you pick?\n#physics #engineering #brainteaser #satisfying #shorts",
+  "youtube_category": "24",
+  "checks": {
+    "hookcheck": "python3 kit/hookcheck.py videos/064-which-one-falls.mp4 --hook \"Which one falls?\" --reveal 0.94: PASS H1 3 words | PASS H2 motion 3.3, 3.7, 2.3 | PASS H3 peak -2.7 dB | PASS H4 reveal 0.9 s | PASS H6 luma std 36",
+    "brandcheck": "python3 kit/brandcheck.py videos/064-which-one-falls.mp4 --style free: PASS B2 icon match 1.00 | PASS B4 loop diff 2.7 (max 14) | all passed",
+    "audio": "AAC 48 kHz, -14.8 LUFS, true peak -1.7 dBFS",
+    "video": "1080x1920, 30 fps, 450 frames, H.264"
+  }
+}
