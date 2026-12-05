@@ -1,0 +1,48 @@
+{
+ "file": "videos/065-biz-case13-bike-assembly.mp4",
+ "hook": "How one bike became 4 hours.",
+ "reveal_s": 1.4,
+ "length_s": 21.87,
+ "thumbnail_offset_ms": 300,
+ "voiced": true,
+ "tiktok_title": "How one bike became 4 hours",
+ "tiktok_text": "How one bike became 4 hours. 🔧\nUS pros charge about $50-$150 to put one item together (Angi; Taskrabbit's cost guide says $50-$80 for one item), and US bike shops list about $75-$120 to build a bike that comes in a box. The 84 parts, the missing screw, the 4 hours and Jonas's $40 a gift are the story.\nIs this a business? Comment YES or NO 👇\n#isthisabusiness #businessidea #sidehustle #christmas #assembly",
+ "ig_text": "How one bike became 4 hours. 🔧\nUS pros charge about $50-$150 to put one item together (Angi; Taskrabbit's cost guide says $50-$80 for one item), and US bike shops list about $75-$120 to build a bike that comes in a box. The 84 parts, the missing screw, the 4 hours and Jonas's $40 a gift are the story.\nIs this a business? Comment YES or NO 👇\n#isthisabusiness #businessidea #sidehustle #christmas #assembly",
+ "youtube_title": "How one bike became 4 hours (Is this a business?)",
+ "youtube_text": "How one bike became 4 hours.\nReal prices: US pros charge about $50-$150 to put one item together (Angi; Taskrabbit: $50-$80 for one item), and US bike shops list about $75-$120 to build a boxed bike. The 84 parts, the missing screw, the 4 hours and the 10 apartments are the story; $40 a gift is Jonas's idea.\nIs this a business? YES or NO\n#isthisabusiness #businessidea #sidehustle #christmas #shorts",
+ "youtube_category": "27",
+ "facts": [
+  {
+   "fact": "Furniture assembly through Taskrabbit: 1 item about $50-$80 (2 items $90-$145); national average $34 an hour; page updated Dec 1, 2026. Supports the receipt row 'Pros (US) $50-$150' (lower end).",
+   "source": "Taskrabbit cost guide, 'How Much Does Furniture Assembly Cost?'",
+   "url": "https://www.taskrabbit.com/cost-guides/assemble-furniture"
+  },
+  {
+   "fact": "Professional furniture assembly: normal range $50-$150 a piece (crib $100-$250, desk $100-$300, chair $40-$160); handyperson about $90 an hour on average. Used as the receipt row 'Pros (US) $50-$150'.",
+   "source": "Angi, 'How Much Does It Cost to Assemble Furniture? [2025 Data]'",
+   "url": "https://www.angi.com/articles/furniture-assembly-cost.htm"
+  },
+  {
+   "fact": "Third check on the item range: small items $50-$150 to assemble; a handyperson charges $50-$80 an hour.",
+   "source": "HomeGuide, 'How much does it cost to assemble furniture?'",
+   "url": "https://homeguide.com/costs/furniture-assembly-cost"
+  },
+  {
+   "fact": "US bike shops, building a bike that comes in a box: UC San Diego Campus Bike & Skate $120; Smart Cycles (Norwalk, CT) from $99; Aaron's Bicycle Repair (Seattle area) basic factory assembly $75. Used in the captions as 'about $75-$120'.",
+   "source": "Shop price lists: campusbikeandskate.ucsd.edu, smartcycles.com, rideyourbike.com",
+   "url": "https://campusbikeandskate.ucsd.edu/products/service-assemble-boxed-bike"
+  },
+  {
+   "fact": "Fiction (Jonas's story): 9 PM start, '30 MIN' and 'EASY!' on the box, the 84 parts, the instructions with only pictures, the missing screw at midnight, the backwards handlebars at 1 AM (4 hours), 10 apartments with a box each (40 hours), Dec 23, Jonas's $40 a gift and $400 for 10 gifts.",
+   "source": "story",
+   "url": ""
+  }
+ ],
+ "checks": [
+  "hookcheck --hook \"How one bike became 4 hours.\" --reveal 1.4: PASS H1 6 words, PASS H2 motion 16.1/14.3/41.4, PASS H3 peak -1.5 dB, PASS H4 reveal 1.4 s, PASS H6 luma std 55",
+  "brandcheck --style free: PASS B2 icon match 0.98, PASS B4 loop first vs last frame 2.1 (max 14); all passed",
+  "A8 captions vs Whisper on the final narration track: 51 of 51 words matched, mean |offset| 0.035 s, max 0.32 s (verify_caps_c13.py)",
+  "Loudness -14.8 LUFS integrated; audio AAC 48 kHz; 1080x1920 30 fps H.264, 21.87 s"
+ ],
+ "notes": "isAiGenerated true (voice A+). No ask anywhere in the video or voice; the YES/NO question is only in the captions. Frame 0 has no comment question. Stamp '84 PARTS!' + cut to the parts on the floor at 1.4 s (A9); word-by-word captions (A8); HIS PAY $400 lands 2.2 s before the end, then the loop into the box. YouTube category 27 (Business)."
+}

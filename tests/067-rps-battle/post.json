@@ -1,0 +1,26 @@
+{
+  "file": "videos/067-rps-battle.mp4",
+  "hook": "Who wins?",
+  "reveal_s": 0.7,
+  "answer_s": 14.06,
+  "length_s": 15.0,
+  "thumbnail_offset_ms": 300,
+  "voiced": false,
+  "style": "paper cut-out (layered construction paper: fibre texture, hand-torn edges, white sticker edges, drop shadows, card-flip conversions, cut-out letters, red-pencil markup)",
+  "variable": "language-free (no voice, 2 English words on screen, pictures and numbers otherwise) + payoff on the loop point (the last catch at 14.06 of 15.0 s, the fly-back to the corners lands on the frame-0 hit) + new style: paper cut-out; also the first US prime-time slot (02:55 Berlin = 8:55 PM ET)",
+  "trend": "Rock Paper Scissors Food Challenge as a format (Virlo, December 2026 list as of Dec 5: 519 videos, 591.8M views, top 92.3M; fading by Dec 5), made as a rock-paper-scissors battle-royale simulation",
+  "series": "TREND",
+  "isAiGenerated": false,
+  "tiktok_title": "Who wins?",
+  "tiktok_text": "Who wins? ✂️🪨📄\nA real simulation, not hand-animated: every cut-out chases what it beats and runs from what beats it. Biologists see the same loop in lizards and bacteria.\nWhich team did you pick? 👇\n#rockpaperscissors #simulation #satisfying #math #whowins",
+  "ig_text": "Who wins? ✂️🪨📄\nA real simulation, not hand-animated: every cut-out chases what it beats and runs from what beats it. Biologists see the same loop in lizards and bacteria.\nWhich team did you pick? 👇\n#rockpaperscissors #simulation #satisfying #math #whowins",
+  "youtube_title": "Rock vs Paper vs Scissors: 48 Cut-Outs Battle Until One Team Is Left. Pick Your Winner",
+  "youtube_text": "Who wins?\nA real simulation of 48 paper cut-outs: each one chases what it beats and runs from what beats it, and every touch flips the loser to the winner's team. Biologists see the same rock-paper-scissors loop in side-blotched lizards and E. coli.\nWhich team did you pick?\n#rockpaperscissors #simulation #satisfying #math #shorts",
+  "youtube_category": "24",
+  "checks": {
+    "hookcheck": "python3 kit/hookcheck.py videos/067-rps-battle.mp4 --hook \"Who wins?\" --reveal 0.70: PASS H1 2 words | PASS H2 motion 15.0, 16.6, 16.0 | PASS H3 peak -1.5 dB | PASS H4 reveal 0.7 s | PASS H6 luma std 64",
+    "brandcheck": "python3 kit/brandcheck.py videos/067-rps-battle.mp4 --style free: PASS B2 icon match 1.00 | PASS B4 loop diff 4.6 (max 14) | all passed",
+    "audio": "AAC LC 48 kHz stereo, -14.4 LUFS, true peak -1.5 dBFS",
+    "video": "1080x1920, 30 fps, 450 frames, H.264 High, yuv420p"
+  }
+}

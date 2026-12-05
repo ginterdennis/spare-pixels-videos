@@ -1,0 +1,22 @@
+{
+ "file": "videos/066-130-year-fish.mp4",
+ "hook": "HOW OLD IS THIS FISH?",
+ "reveal_s": 1.5,
+ "length_s": 24.8,
+ "thumbnail_offset_ms": 300,
+ "voiced": true,
+ "topic_tag": "SCIENCE",
+ "tiktok_title": "How old is this fish?",
+ "tiktok_text": "How old is this fish? 🐟\n\nBlue suckers in Montana's Upper Missouri River live up to about 130 years, more than 3 times the old estimate of about 40 (earlier studies had put the max at 42 and 61). The oldest hatched around 1891, about 2 years after Montana became a state and roughly 20 years before the Titanic sank. More than 60% of the ~50 fish studied were older than 90, and almost no young fish have joined the population in 30 years; the researchers suspect the big dams built in the mid-1900s.\n\nHow they know: the ear stones (otoliths) grow one layer a year, counted like tree rings. The carbon-14 spike from the 1950s-60s nuclear tests shows up in exactly the layers the count dates to those years, which confirms the ages.\n\nStudy: Lackmann, Holmquist, Andrews et al. (University of Minnesota Duluth, Montana Fish, Wildlife & Parks, University of Hawai'i), Communications Biology, published Nov 18, 2026. The fish, the slices and the chart in the video are drawings, not real samples.\n\nDid you guess over 100? YES or NO 👇\n\n#fish #fishing #montana #science #learnontiktok",
+ "ig_text": "How old is this fish? 🐟\n\nBlue suckers in Montana's Upper Missouri River live up to about 130 years, more than 3 times the old estimate of about 40 (earlier studies had put the max at 42 and 61). The oldest hatched around 1891, about 2 years after Montana became a state and roughly 20 years before the Titanic sank. More than 60% of the ~50 fish studied were older than 90, and almost no young fish have joined the population in 30 years; the researchers suspect the big dams built in the mid-1900s.\n\nHow they know: the ear stones (otoliths) grow one layer a year, counted like tree rings. The carbon-14 spike from the 1950s-60s nuclear tests shows up in exactly the layers the count dates to those years, which confirms the ages.\n\nStudy: Lackmann, Holmquist, Andrews et al. (University of Minnesota Duluth, Montana Fish, Wildlife & Parks, University of Hawai'i), Communications Biology, published Nov 18, 2026. The fish, the slices and the chart in the video are drawings, not real samples.\n\nDid you guess over 100? YES or NO 👇\n\n#fish #fishing #montana #science #biology",
+ "youtube_title": "How old is this fish? Montana's blue suckers live up to 130 years",
+ "youtube_text": "How old is this fish?\nBlue suckers in Montana's Upper Missouri River live up to about 130 years, not about 40 as biologists thought (Communications Biology, Nov 2026). The ages come from ear-stone rings, checked with the carbon-14 spike from the 1950s-60s nuclear tests.\nThe fish and slices are drawings. Sources: University of Minnesota, Montana Fish, Wildlife & Parks.\nDid you guess over 100?\n#fish #fishing #montana #science #shorts",
+ "youtube_category": "28",
+ "checks": {
+  "hookcheck": "python3 kit/hookcheck.py videos/066-130-year-fish.mp4 --hook \"HOW OLD IS THIS FISH?\" --reveal 1.5: PASS H1 5 words | PASS H2 motion 7.9, 5.4, 22.9 | PASS H3 peak -1.9 dB | PASS H4 reveal 1.5 s | PASS H6 luma std 45",
+  "brandcheck": "python3 kit/brandcheck.py videos/066-130-year-fish.mp4: PASS B1 border 0.01 | PASS B2 icon 1.00 | PASS B3 off-brand 0.0% | PASS B4 loop diff 1.5 | all passed",
+  "whisper_final_mix": "every line heard as written",
+  "loudness": "-14.6 LUFS integrated, AAC 48 kHz"
+ },
+ "notes": "NEWS series, voice A+ (isAiGenerated true on TikTok, IG and YouTube). Story: blue suckers live up to ~130 years (Communications Biology, published Nov 18, 2026; UMN release Nov 20; in the news Dec 2-4: Daily Galaxy, A-Z Animals, ScienceDaily). Not from the last 72 h originally; picked for the biggest 'wait, what?' (see README). Facts and sources: tests/066-130-year-fish/README.md."
+}
