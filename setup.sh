@@ -22,4 +22,9 @@ voice_setup() {
 }
 if voice_setup; then echo "voice ok (A+: Chatterbox-Turbo, voice A timbre)"; else echo "VOICE MISSING: videos will render without narration"; fi
 
+# Fish Audio voices "ethan" / "adrian" (A/B test from 6 Dec 2026, user): hosted API, needs the key in
+# $FISH_API_KEY or ~/.secrets/fish_api_key (never in the repo: it is public) and api.fish.audio in the
+# allowed domains. Prints the credit left. If it fails, voice that video with A+ and note it in the report.
+python3 "$REPO/kit/voice.py" ok --voice ethan 2>/dev/null || echo "FISH VOICES MISSING: see kit/voice.py (use A+ meanwhile)"
+
 which ffmpeg >/dev/null && echo "setup ok"
