@@ -30,7 +30,7 @@ Starting points (not a fixed list; pick, combine, invent):
 | Everyday life, food, holidays | paper cut-out, flat illustration, comic panels, stop-motion look |
 | Big numbers, records, history | newspaper / archive print, almanac page, museum label |
 
-Styles already tried and their numbers: GROWTH.md format scoreboard (style column). Whiteboard 052, flat rainbow sim 054, bold flat colour 055, chalkboard 058, clean 3D 061, blueprint 064, paper cut-out 067, Business paper look (022, 047-065).
+Styles already tried and their numbers: GROWTH.md format scoreboard (style column). Whiteboard 052, flat rainbow sim 054, bold flat colour 055, chalkboard 058, clean 3D 061, blueprint 064, paper cut-out 067, Business paper look (022, 047-065), homework notebook (068; the fixed look of the YouTube series "What would I need that for?", `series/what-would-i-need-that-for/notebook.py`).
 
 ## Keep experimenting (the data decides)
 - Every video logs its style. Each report compares styles on hold1 / hold3 / hold10, average watch, full watch and views against the 5,000 bar.
