@@ -53,15 +53,16 @@ const useLF = () => (NEON ? {fontFamily: FONT.mono, fontWeight: 700, letterSpaci
 /** Same choice for SVG text: {family, weight}. Part 4+ (2D) also uses 'sans'. */
 export const useLabelSvg = () => (NEON ? {family: FONT.mono, weight: 700} : React.useContext(LabelFont) === 'sans' ? {family: FONT.sans, weight: 900} : {family: FONT.pixel, weight: 700});
 
-/** Series pill + part pill, top left. Neon look: the brand icon (watermark) starts the row. */
-export const SeriesPill: React.FC<{part: number; op?: number; label?: string}> = ({part, op = 1, label}) => {
+/** Series pill + part pill, top left. Neon look: the brand icon (watermark) starts the row.
+ *  `series` (default "IS THIS A BUSINESS?") names the series; the sister series "Worth paying for?" (6 Dec 2026) passes its own. */
+export const SeriesPill: React.FC<{part: number; op?: number; label?: string; series?: string}> = ({part, op = 1, label, series = 'IS THIS A BUSINESS?'}) => {
   const lf = useLF();
   if (NEON) {
     const pill = (c: string): React.CSSProperties => ({...lf, fontSize: 22, padding: '8px 15px 9px', borderRadius: 999, color: c, background: `${c}22`, border: `3px solid ${c}`, whiteSpace: 'nowrap'});
     return (
       <div style={{position: 'absolute', left: 48, top: 196, display: 'flex', alignItems: 'center', gap: 10, opacity: op}}>
         <Img src={staticFile('sh-icon.svg')} style={{width: 76, height: 76}} />
-        <div style={pill(BRAND.mint)}>IS THIS A BUSINESS?</div>
+        <div style={pill(BRAND.mint)}>{series}</div>
         <div style={pill(BRAND.cyan)}>{label ?? `PART ${part}`}</div>
       </div>
     );
@@ -70,7 +71,7 @@ export const SeriesPill: React.FC<{part: number; op?: number; label?: string}> =
   return (
     <div style={{position: 'absolute', left: 48, top: 196, display: 'flex', alignItems: 'center', gap: 12, opacity: op}}>
       {label && <div style={{width: 76, height: 76, borderRadius: 38, background: BRAND.void}}><Img src={staticFile('sh-icon.svg')} style={{width: 76, height: 76}} /></div>}
-      <div style={{background: C.navy, color: C.paper, ...lf, fontSize: 30, padding: '10px 18px 12px', borderRadius: 999, border: `5px solid ${C.ink}`}}>IS THIS A BUSINESS?</div>
+      <div style={{background: C.navy, color: C.paper, ...lf, fontSize: 30, padding: '10px 18px 12px', borderRadius: 999, border: `5px solid ${C.ink}`}}>{series}</div>
       <div style={{background: C.gold, color: C.ink, ...lf, fontSize: 30, padding: '10px 18px 12px', borderRadius: 999, border: `5px solid ${C.ink}`}}>{label ?? `PART ${part}`}</div>
     </div>
   );

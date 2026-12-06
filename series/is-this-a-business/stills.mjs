@@ -4,7 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 
 const [id, ...times] = process.argv.slice(2);
-const serveUrl = path.resolve('build');
+const serveUrl = path.resolve(process.env.BUILD_DIR || 'build');   // BUILD_DIR: a private bundle when other videos build in parallel
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 fs.mkdirSync('stills', {recursive: true});
 const browser = await openBrowser('chrome', {browserExecutable});

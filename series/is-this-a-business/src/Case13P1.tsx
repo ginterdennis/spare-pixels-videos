@@ -18,26 +18,26 @@ import {NEIGHBOURS} from './Part1';
 // bike). 10 gifts = $400. Word-by-word captions (A8) from Whisper word times (c13caps.json, caps_c13.py).
 const inS = (t: number, s: number[]) => t >= s[0] && t < s[1];
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const CARD = nc('#D3A774', '#4A3C70');      // cardboard
-const CARD_D = nc('#B88A57', '#3A2E5C');
-const LAMP = nc('#FFE7A0', '#2B2152');      // lamp light, a lit window, the phone torch
-const BIKE = C.coral;                        // the bike's frame
-const FLOOR = 1150;
-type V = [number, number];
-const P = (pts: V[]) => pts.map((p, i) => `${i ? 'L' : 'M'} ${p[0]} ${p[1]}`).join(' ');
+export const CARD = nc('#D3A774', '#4A3C70');      // cardboard
+export const CARD_D = nc('#B88A57', '#3A2E5C');
+export const LAMP = nc('#FFE7A0', '#2B2152');      // lamp light, a lit window, the phone torch
+export const BIKE = C.coral;                        // the bike's frame
+export const FLOOR = 1150;
+export type V = [number, number];
+export const P = (pts: V[]) => pts.map((p, i) => `${i ? 'L' : 'M'} ${p[0]} ${p[1]}`).join(' ');
 
 // ---------------------------------------------------------------- the bike and its parts
-const BK = {R: 120, rw: [-190, -120] as V, fw: [190, -120] as V, bb: [-20, -105] as V, st: [-75, -320] as V, ht: [130, -318] as V, hb: [148, -262] as V, post: [-86, -372] as V, stem: [122, -384] as V};
+export const BK = {R: 120, rw: [-190, -120] as V, fw: [190, -120] as V, bb: [-20, -105] as V, st: [-75, -320] as V, ht: [130, -318] as V, hb: [148, -262] as V, post: [-86, -372] as V, stem: [122, -384] as V};
 
 /** A thick tube with an ink outline (like the series' limbs). */
-const Tube: React.FC<{d: string; w: number; col: string; sw: number}> = ({d, w, col, sw}) => (
+export const Tube: React.FC<{d: string; w: number; col: string; sw: number}> = ({d, w, col, sw}) => (
   <g>
     <path d={d} stroke={C.ink} strokeWidth={w + 2 * sw} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     <path d={d} stroke={col} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </g>
 );
 
-const Wheel: React.FC<{x?: number; y?: number; r?: number; spin?: number}> = ({x = 0, y = 0, r = 120, spin = 0}) => (
+export const Wheel: React.FC<{x?: number; y?: number; r?: number; spin?: number}> = ({x = 0, y = 0, r = 120, spin = 0}) => (
   <g transform={`translate(${x},${y})`}>
     <circle r={r * 0.9} fill="none" stroke={C.metal} strokeWidth={r * 0.06} />
     {Array.from({length: 8}, (_, i) => {
@@ -49,17 +49,17 @@ const Wheel: React.FC<{x?: number; y?: number; r?: number; spin?: number}> = ({x
   </g>
 );
 
-const barPath = (backwards: boolean) => {
+export const barPath = (backwards: boolean) => {
   const [x, y] = BK.stem;
   return backwards ? `M ${x} ${y} Q ${x + 40} ${y - 58} ${x + 104} ${y - 40}` : `M ${x} ${y} Q ${x - 26} ${y - 50} ${x - 76} ${y - 34}`;
 };
-const barGrip = (backwards: boolean): V => (backwards ? [BK.stem[0] + 104, BK.stem[1] - 40] : [BK.stem[0] - 76, BK.stem[1] - 34]);
-const Saddle: React.FC<{x: number; y: number; sw: number}> = ({x, y, sw}) => (
+export const barGrip = (backwards: boolean): V => (backwards ? [BK.stem[0] + 104, BK.stem[1] - 40] : [BK.stem[0] - 76, BK.stem[1] - 34]);
+export const Saddle: React.FC<{x: number; y: number; sw: number}> = ({x, y, sw}) => (
   <path d={`M ${x - 60} ${y - 6} Q ${x - 4} ${y - 34} ${x + 52} ${y - 12} Q ${x + 10} ${y + 10} ${x - 60} ${y - 6} Z`} fill={C.navy} stroke={C.ink} strokeWidth={sw} strokeLinejoin="round" />
 );
 
 /** Side-view kid's bike. Origin = ground point between the wheels, front wheel at +x. */
-const Bike: React.FC<{x: number; y: number; s?: number; col?: string; backwards?: boolean; spin?: number; crank?: number}> = ({x, y, s = 1, col = BIKE, backwards = false, spin = 0, crank = 0.7}) => {
+export const Bike: React.FC<{x: number; y: number; s?: number; col?: string; backwards?: boolean; spin?: number; crank?: number}> = ({x, y, s = 1, col = BIKE, backwards = false, spin = 0, crank = 0.7}) => {
   const sw = OW / s;
   const {rw, fw, bb, st, ht, hb, post} = BK;
   const pc: V = [bb[0] + 46 * Math.cos(crank), bb[1] + 46 * Math.sin(crank)];
@@ -87,7 +87,7 @@ const Bike: React.FC<{x: number; y: number; s?: number; col?: string; backwards?
 };
 
 /** The bike as a line print (box art and the instruction sheet). */
-const BikeLines: React.FC<{x: number; y: number; s?: number; col?: string; w?: number}> = ({x, y, s = 1, col = C.ink, w = 6}) => {
+export const BikeLines: React.FC<{x: number; y: number; s?: number; col?: string; w?: number}> = ({x, y, s = 1, col = C.ink, w = 6}) => {
   const {rw, fw, bb, st, ht, hb, post} = BK;
   return (
     <g transform={`translate(${x},${y}) scale(${s})`} stroke={col} strokeWidth={w / s} fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -101,7 +101,7 @@ const BikeLines: React.FC<{x: number; y: number; s?: number; col?: string; w?: n
 };
 
 /** Loose parts (scene B): frame, fork, handlebar, saddle, pedal. Local origin = the part's middle. */
-const Part: React.FC<{kind: string; x: number; y: number; rot?: number; s?: number}> = ({kind, x, y, rot = 0, s = 1}) => {
+export const Part: React.FC<{kind: string; x: number; y: number; rot?: number; s?: number}> = ({kind, x, y, rot = 0, s = 1}) => {
   const sw = OW / s;
   let body: React.ReactNode = null;
   const {rw, bb, st, ht, hb} = BK;
@@ -141,7 +141,7 @@ const Part: React.FC<{kind: string; x: number; y: number; rot?: number; s?: numb
 };
 
 /** Hardware: screw, nut or washer. */
-const Bit: React.FC<{x: number; y: number; kind: number; rot?: number; s?: number}> = ({x, y, kind, rot = 0, s = 1}) => (
+export const Bit: React.FC<{x: number; y: number; kind: number; rot?: number; s?: number}> = ({x, y, kind, rot = 0, s = 1}) => (
   <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
     {kind === 0 && (
       <g>
@@ -162,7 +162,7 @@ const Bit: React.FC<{x: number; y: number; kind: number; rot?: number; s?: numbe
 );
 
 /** "30 MIN" sticker on the box. */
-const Badge30: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 58}) => (
+export const Badge30: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 58}) => (
   <g transform={`translate(${x},${y})`}>
     <circle r={r} fill={C.gold} stroke={C.ink} strokeWidth={OW} />
     <text y={r * 0.12} textAnchor="middle" fontFamily={FONT.sans} fontWeight={900} fontSize={r * 0.9} fill={C.ink}>30</text>
@@ -171,7 +171,7 @@ const Badge30: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 58}) =
 );
 
 /** A small cardboard box with tape (3/4 view). Origin = bottom centre of the front. */
-const SmallBox: React.FC<{x: number; y: number; w?: number; h?: number; sw?: number; print?: boolean}> = ({x, y, w = 170, h = 130, sw = 5, print = true}) => {
+export const SmallBox: React.FC<{x: number; y: number; w?: number; h?: number; sw?: number; print?: boolean}> = ({x, y, w = 170, h = 130, sw = 5, print = true}) => {
   const d = w * 0.22, dy = d * 0.6, x0 = x - w / 2, x1 = x + w / 2, yt = y - h;
   return (
     <g>
@@ -185,7 +185,7 @@ const SmallBox: React.FC<{x: number; y: number; w?: number; h?: number; sw?: num
 };
 
 /** A built gift: 0 bike, 1 dollhouse, 2 desk. Origin = ground centre. */
-const Gift: React.FC<{kind: number; x: number; y: number; s?: number}> = ({kind, x, y, s = 1}) => {
+export const Gift: React.FC<{kind: number; x: number; y: number; s?: number}> = ({kind, x, y, s = 1}) => {
   const sw = OW / s;
   if (kind === 0) return <Bike x={x} y={y} s={0.44 * s} col={[BIKE, C.teal, C.lilac][Math.floor(x / 7) % 3]} />;
   if (kind === 1) return (
@@ -228,7 +228,7 @@ const fmtTime = (m: number) => {
 };
 
 // ---------------------------------------------------------------- the living room
-const Room: React.FC<{clockMin: number; night?: number; children?: React.ReactNode}> = ({clockMin, night = 0, children}) => (
+export const Room: React.FC<{clockMin: number; night?: number; children?: React.ReactNode}> = ({clockMin, night = 0, children}) => (
   <g>
     <rect x={-400} y={-300} width={1900} height={1450} fill={C.wall} />
     <rect x={90} y={380} width={250} height={220} rx={8} fill={C.navy} stroke={C.ink} strokeWidth={OW} />
@@ -429,7 +429,7 @@ const SceneC: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------------------------------------------------------------- scene D: midnight, one screw missing
-const Couch: React.FC = () => (
+export const Couch: React.FC = () => (
   <g>
     <rect x={600} y={760} width={560} height={170} rx={40} fill={C.teal} stroke={C.ink} strokeWidth={OW} />
     <rect x={600} y={900} width={560} height={150} rx={26} fill={C.teal} stroke={C.ink} strokeWidth={OW} />
@@ -593,7 +593,7 @@ const jonasG = (t: number) => {
   }
   return at(N_G - 1);
 };
-const Drill: React.FC<{x: number; y: number; t: number; on: boolean}> = ({x, y, t, on}) => (
+export const Drill: React.FC<{x: number; y: number; t: number; on: boolean}> = ({x, y, t, on}) => (
   <g transform={`translate(${x},${y})`}>
     <rect x={-14} y={-8} width={30} height={64} rx={8} fill={C.ink} />
     <rect x={-30} y={-40} width={84} height={40} rx={14} fill={C.teal} stroke={C.ink} strokeWidth={4} />
@@ -713,9 +713,9 @@ const BigHook: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------------------------------------------------------------- A8: word-by-word captions (as case 12)
-type CapWord = {w: string; t: number};
-type CapChunk = {at: number; until: number; words: CapWord[]};
-const WordCaps: React.FC<{t: number; chunks: CapChunk[]; y?: number}> = ({t, chunks, y = 1290}) => {
+export type CapWord = {w: string; t: number};
+export type CapChunk = {at: number; until: number; words: CapWord[]};
+export const WordCaps: React.FC<{t: number; chunks: CapChunk[]; y?: number}> = ({t, chunks, y = 1290}) => {
   const c = chunks.find((ch) => t >= ch.at && t < ch.until);
   if (!c) return null;
   const k = tw(t, c.at, 0.12, backOut);

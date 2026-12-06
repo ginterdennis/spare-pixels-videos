@@ -1,0 +1,52 @@
+{
+ "file": "videos/069-worth-ep1-bike.mp4",
+ "series": "WORTH-EN",
+ "episode": 1,
+ "style": "paper ledger",
+ "hook": "Worth $100 to build a bike?",
+ "reveal_s": 1.4,
+ "length_s": 31.37,
+ "thumbnail_offset_ms": 300,
+ "voiced": true,
+ "voice": "ethan",
+ "tiktok_title": "Worth $100 to build a bike?",
+ "tiktok_text": "Worth $100 to build a bike? 🔧\nPay if your hour is worth more than $25 (if it takes you 4 hours, like Jonas). Build it right in 1 hour and doing it yourself wins. US shops charge about $75-$120 to build a boxed bike; mechanic pay is the BLS median ($20.57/h, May 2025); the shop's $25 for tools and rent is our estimate. Not financial advice.\nPAY or DIY? 👇\n#personalfinance #moneytips #diyvspro #worthit #fyp",
+ "ig_text": "Worth $100 to build a bike? 🔧\nPay if your hour is worth more than $25 (if it takes you 4 hours, like Jonas). Build it right in 1 hour and doing it yourself wins. US shops charge about $75-$120 to build a boxed bike; mechanic pay is the BLS median ($20.57/h, May 2025); the shop's $25 for tools and rent is our estimate. Not financial advice.\nPAY or DIY? 👇\n#personalfinance #moneytips #diyvspro #worthit #bikes",
+ "youtube_title": "Worth $100 to build a bike? (Worth paying for?)",
+ "youtube_text": "Worth $100 to build a bike?\nUS bike shops charge about $75-$120 to build a boxed bike. A mechanic needs about 30-45 minutes, a beginner 60-90 (BikeTips). Her pay is the BLS median for bicycle repairers, $20.57 an hour (May 2025); the $25 for the stand, tools and rent is our estimate, and Jonas's 4 hours are his story. Not financial advice.\nPAY or DIY?\n#personalfinance #moneytips #diyvspro #worthit #shorts",
+ "youtube_category": "27",
+ "facts": [
+  {
+   "fact": "US shops: Aaron's Bicycle Repair (Seattle area) Factory Assembly $75 (mountain-type bars) / $100 (road bike); Smart Cycles (Norwalk, CT) from $99; UCSD Campus Bike & Skate $120. Video price: $100.",
+   "source": "shop price pages",
+   "url": "https://www.rideyourbike.com/bikeassembly.shtml; https://www.smartcycles.com/bicycleassembly; https://campusbikeandskate.ucsd.edu/products/service-assemble-boxed-bike"
+  },
+  {
+   "fact": "Assembly time: 30-45 minutes for an experienced mechanic, 60-90 minutes for a beginner (updated May 6, 2026). Video: mechanic 45 min; twist 1 hour.",
+   "source": "BikeTips, How To Assemble A Bike in 6 Steps",
+   "url": "https://biketips.com/how-to-assemble-a-bike/"
+  },
+  {
+   "fact": "Bicycle repairers (49-3091) median $20.57 an hour, $42,780 a year (BLS OEWS 2025 wage data). 45 min = ~$15.",
+   "source": "O*NET OnLine (BLS data); wagedex (May 2025)",
+   "url": "https://www.onetonline.org/link/summary/49-3091.00"
+  },
+  {
+   "fact": "Median weekly earnings of full-time wage and salary workers were $1,204 in 2025 (~$30/h over 40 h), used as an assumption.",
+   "source": "BLS, The Economics Daily, Feb 27, 2026",
+   "url": "https://www.bls.gov/opub/ted/2026/median-weekly-earnings-were-1204-in-2025.htm"
+  },
+  {
+   "fact": "Estimate (ours): ~$25 for the stand, tools, rent and insurance per build, so the shop's cost is about $40. Fiction: Jonas's 4 hours, the backwards handlebars, the neighbor's 1-hour build.",
+   "source": "estimate / story",
+   "url": ""
+  }
+ ],
+ "checks": [
+  "hookcheck --hook \"Worth $100 to build a bike?\" --reveal 1.4: PASS H1 6 words, PASS H2 motion 16.3/23.2/47.8, PASS H3 peak -2.5 dB, PASS H4 reveal 1.4 s, PASS H6 luma std 59",
+  "brandcheck: PASS B2 icon match 1.00, PASS B5 no neon 0 of 4 frames, PASS B4 loop 2.7 (max 14)",
+  "A8 captions vs Whisper on the final narration: 84 words matched, mean |offset| 0.040 s (outliers are Whisper shifting line-start words after pauses; waveform confirms)",
+  "loudness -14.7 LUFS; AAC 48 kHz; 1080x1920 30 fps H.264, 31.37 s; no EUR/kilos/meters/C/DD.MM"
+ ],
+ "notes": "Worth paying for? ep 1 (series WORTH-EN, style paper ledger), the payoff to case 13 (065). Voice ethan (Fish), isAiGenerated true. No ask anywhere; the PAY or DIY? question is only in the captions. Stamp OR 4 HOURS? + cut at 1.4 s (A9), word captions (A8), running numbers HIS COST / THE SHOP'S COST, value ruler, break-even stamp, twist, seamless loop. YouTube category 27."
+}
