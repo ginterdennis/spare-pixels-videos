@@ -50,7 +50,7 @@ Business series' paper look. Log the style as "notebook" in posts.csv.
 
 ## Voice
 - **Series voice: "ethan"** (Fish Audio, "a curious explainer") when the Fish key works; **A+ as the fallback**
-  (episode 1 went out with A+ because the key was not in that session). If the user picks a winner of the narrator A/B
+  (episode 1 = 068 v2 is ethan). If the user picks a winner of the narrator A/B
   test, the series switches to the winner. `NARRATOR = "..."` in each episode's `lines.py`; every script calls
   `voice.use(NARRATOR)` first.
 
@@ -68,7 +68,7 @@ for K = 0, 1 (in parallel) > `render.py concat 2` > `python3 audio.py` > `bash m
 ## Episodes (used and queued; pick the next unused one, best first)
 | # | Topic (school) | You (the stakes) | Us (zoom out) | Verdict | Status |
 |---|---|---|---|---|---|
-| 1 | Squares (pre-algebra) | Braking distance: 45 ft at 30 mph, ~180 ft at 60 (4x, not 2x) | Road engineers' sight-distance rule (AASHTO: 1.075 V² / a) | Every time you drive | **068, YouTube Sun 6 Dec 12:10** |
+| 1 | Squares (pre-algebra) | Braking distance: 45 ft at 30 mph, ~180 ft at 60 (4x, not 2x) | Road engineers' sight-distance rule (AASHTO: 1.075 V² / a) | Every time you drive | **068 v2 (ethan), YouTube Sun 6 Dec 12:15** |
 | 2 | Percentages | "40% off, then 20% off" is 52% off, not 60% | Every interest rate and price tag runs on percentages | Every time you shop | queued |
 | 3 | Exponents | A credit card balance at ~20%+ APR when you only pay the minimum (check the Fed G.19 rate) | Viral growth, pandemics | Every month you have a card | queued |
 | 4 | Algebra 1 | "Should I turn down a raise so I don't jump a tax bracket?" No: only the dollars above the line pay the higher rate (IRS brackets for the year) | How every paycheck's withholding is computed | Every paycheck | queued |

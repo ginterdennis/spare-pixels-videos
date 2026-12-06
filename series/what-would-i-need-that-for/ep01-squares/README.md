@@ -5,9 +5,9 @@ distance at 30 vs 60 mph (4x, not 2x) > why (twice the speed = 4x the energy the
 (road engineers' sight-distance rule uses the same square) > verdict stamp "YOU'LL USE IT: EVERY TIME YOU DRIVE" >
 the last line runs into the first (seamless loop).
 **Style:** homework notebook (`../notebook.py`: ruled + graph paper, blue ballpoint Kalam, red pen, highlighter).
-**Voice:** A+ (fallback; the Fish key was not in this session). 40.2 s.
-**Checks:** hookcheck all PASS (5 words, motion 2.2, peak -1.5 dB, reveal 2.3 s, contrast 43); brandcheck all PASS
-(icon 1.00, no neon, loop diff 1.0); Whisper hears every line on the final mix.
+**Voice:** ethan (Fish), 38.5 s, `videos/068-wwintf-squares-v2.mp4`. (v1 `videos/068-wwintf-squares.mp4` was voiced with A+ before the user added the Fish key; it never went out. `words_aplus.json` keeps its timing.)
+**Checks (v2):** hookcheck all PASS (5 words, motion 2.2, peak -1.6 dB, reveal 2.4 s, contrast 43); brandcheck all PASS
+(icon 1.00, no neon, loop diff 1.4); Whisper hears every line on the final mix.
 Build: `python3 words.py` > `python3 render.py stills` > `render.py part 0 2` + `part 1 2` > `render.py concat 2` >
 `python3 audio.py` > `bash mux.sh`.
 

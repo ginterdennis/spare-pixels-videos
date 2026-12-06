@@ -1,6 +1,6 @@
 """Episode 1 "Why would I need squares?" narration. Full, connected sentences (claude/narration-rules.md); the measure
 is named BRAKING DISTANCE and keeps that name in the voice and on screen; the last line runs into the first (loop)."""
-NARRATOR = "A+"   # "ethan" when the Fish key is available (series voice); A+ is the fallback
+NARRATOR = "ethan"   # the series voice (Fish); A+ is the fallback
 
 LINES = [
     ("hook", "Why would I ever need squares?"),
