@@ -74,6 +74,7 @@ const NEON: typeof PAPER = {
 export type Look = 'neon' | 'paper';
 /** The series look. 30 Nov 2026 (user): "neon is best for math videos, but for stories it's not that good", so the
  *  Business series is back in 'paper' (it held 2-3x better at 10 s than neon). 'neon' renders the 28-30 Nov cases. */
+// 5 Dec 2026 (user): 'neon' is RETIRED for new videos (brand/README.md). Keep 'paper' (or a new style that fits the case).
 export const LOOK: Look = 'paper';
 export const C = LOOK === 'neon' ? NEON : PAPER;
 export const C_PAPER = PAPER;

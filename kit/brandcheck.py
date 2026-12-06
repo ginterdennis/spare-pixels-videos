@@ -1,16 +1,20 @@
-"""Brand check for a finished video (Sigmoid Horizon, Neon Eclipse). Run before scheduling:
+"""Brand check for a finished video (Sigmoid Horizon). Run before scheduling:
 
     python3 kit/brandcheck.py videos/<file>.mp4
 
 Every check must PASS (exit code 0). Rules: brand/README.md.
-  B1 ground    the frame is dark (void/night), not a light or coloured background
-  B2 icon      the round brand icon is on screen at its place (top right, or top left in a series row)
-  B3 palette   no large areas in colours outside the brand palette (old gold, warm paper, browns, greens)
-  B4 loop      the last frame hands back to frame 0 (seamless loop, VIEWS.md V6)
 
-Since 30 Nov 2026 (user): the Neon Eclipse look is for maths/tech/science explainers. Stories (the Business series,
-back in the warm paper look) and the daily trend experiment may use other styles: run them with --style free
-(icon + loop only).
+Since 5 Dec 2026 (user): THE NEON LOOK IS HALTED ("synonymous with AI slop content"). Every video gets the style
+that fits its topic, so there is no house palette to check any more. The checks are:
+  B2 icon      the round channel icon (the generic one since 5 Dec) is on screen at its place
+               (top right, or top left in a series row)
+  B4 loop      the last frame hands back to frame 0 (seamless loop, VIEWS.md V6)
+  B5 no neon   not the Neon Eclipse look: a dark ground with glowing magenta / violet / cyan lines
+               (fails when 2+ of 4 sampled frames have a dark border AND >= 0.5% vivid magenta/violet/cyan)
+
+`--style free` is still accepted (older prompts use it) and means the same as the default. `--style neon`
+(the old B1 dark ground + B3 palette checks) is retired and refuses to run. If B5 flags a video that really is
+not neon (e.g. a flat-colour sim on black), re-check with --not-neon "<why>" and put the reason in posts.csv.
 """
 import argparse
 import colorsys
@@ -121,6 +125,29 @@ def check_palette(frames):
     return worst <= 0.02, f"off-brand colour area {worst * 100:.1f}% of the frame (max 2%)"
 
 
+def neon_fraction(f):
+    small = f[::4, ::4] / 255.0
+    mx, mn = small.max(-1), small.min(-1)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    r, g, b = small[..., 0], small[..., 1], small[..., 2]
+    d = mx - mn + 1e-9
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60
+    neon = (sat > 0.5) & (mx > 0.6) & (((h >= 178) & (h <= 200)) | ((h >= 265) & (h <= 335)))
+    return float(neon.mean())
+
+
+def border_lum(f):
+    L = lum(f)
+    return float(np.median(np.concatenate([L[:, :60].ravel(), L[:, -60:].ravel(), L[:160].ravel(), L[-160:].ravel()])))
+
+
+def check_no_neon(frames):
+    """B5: the halted Neon Eclipse look = dark ground + glowing magenta/violet/cyan (5 Dec 2026)."""
+    hits = [(border_lum(f) <= 0.16 and neon_fraction(f) >= 0.005) for f in frames]
+    worst = max(neon_fraction(f) for f in frames)
+    return sum(hits) < 2, f"{sum(hits)} of {len(frames)} frames look neon (dark ground + {worst * 100:.1f}% glowing magenta/violet/cyan; max 1 frame)"
+
+
 def check_loop(first, last):
     d = float(np.abs(first - last).mean())
     return d <= 14.0, f"first vs last frame mean difference {d:.1f} (max 14)"
@@ -130,20 +157,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--no-loop", action="store_true", help="skip B4 (only for formats the user exempted)")
-    ap.add_argument("--style", choices=["neon", "free"], default="neon",
-                    help="neon = Neon Eclipse explainers (all checks). free = stories (Business series, paper look) and "
-                         "trend experiments in other styles (user, 30 Nov 2026): B1 ground and B3 palette are skipped, "
-                         "the icon (B2) and the seamless loop (B4) still apply")
+    ap.add_argument("--style", choices=["free", "neon"], default="free",
+                    help="free (default since 5 Dec 2026) = icon + loop + no-neon. neon = retired, refuses to run")
+    ap.add_argument("--not-neon", metavar="WHY", help="skip B5 for a video that is clearly not the neon look; say why")
     a = ap.parse_args()
+    if a.style == "neon":
+        raise SystemExit("brandcheck: --style neon is retired. The neon look is halted since 5 Dec 2026 (user); "
+                         "pick a style that fits the topic (brand/README.md) and run without --style.")
     dur = probe_duration(a.video)
     times = [0.0, dur * 0.25, dur * 0.5, dur * 0.75]
     frames = [frame_at(a.video, t) for t in times]
-    if a.style == "free":
-        results = [("B2 icon", *check_icon(frames[:3]))]
+    results = [("B2 icon", *check_icon(frames[:3]))]
+    if a.not_neon:
+        print(f"SKIP  B5 no neon: --not-neon \"{a.not_neon}\"")
     else:
-        results = [("B1 ground", *check_ground(frames)),
-                   ("B2 icon", *check_icon(frames[:3])),
-                   ("B3 palette", *check_palette(frames))]
+        results.append(("B5 no neon", *check_no_neon(frames)))
     if not a.no_loop:
         results.append(("B4 loop", *check_loop(frames[0], last_frame(a.video, dur))))
     failed = False

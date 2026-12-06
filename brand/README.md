@@ -1,26 +1,51 @@
-# Sigmoid Horizon: brand rules for every video (since 28 Nov 2026)
+# Sigmoid Horizon: brand rules for every video (updated 5 Dec 2026)
 
-> **30 Nov 2026 (user): "We don't have to stay with this neon style. It's best for math videos, but when it comes to stories, it's not that good."** The Neon Eclipse look below is now for the maths/tech/science/energy explainers. The "Is this a business?" series is back in the warm paper look (`LOOK = 'paper'`), and the daily trend video tries other styles (one per video). Every video keeps the round channel icon and the seamless loop; non-neon videos pass `python3 kit/brandcheck.py <file> --style free` (icon + loop). The rules below apply in full to neon videos.
+> **5 Dec 2026 (user): the neon look is halted.** "We gotta halt the neon look for now. It's synonymous with AI slop content ... Instead, we will be using a style which fits the video the best. The topic of the video. We will avoid this neon style ... we'll keep experimenting." This file replaces the Neon Eclipse spec of 28 Nov. Where an older rule (CLAUDE.md, GROWTH.md, VIEWS.md, HOOKS.md, the series README, a scheduled task's prompt, the design system or the brand kit canvas) still says neon, this file wins.
 
-The account is now **Sigmoid Horizon** (formerly spare.pixels), with the tagline "The shape of what's next." The user picked the **Neon Eclipse** logo and asked on 28 Nov 2026 that **all future videos stay in that style**. This file is the binding spec for videos. `kit/brandcheck.py` enforces the basics, and the video can't be scheduled until it passes.
+The account is **Sigmoid Horizon**, tagline "The shape of what's next." Topics stay the same (maths, technology, business, science, energy; AI low-key; no politics). What changed is the look: there is no house style for videos any more. Each video is drawn in the style that fits its topic, and we keep testing styles against the numbers.
 
-- Full brand book (voice, logo rules, colours, type, motion, safe zones): design system "Sigmoid Horizon", https://claude.ai/artifact/PTiYzXYNhYDdL9zgrxrLk6
-- Applied designs (video templates, thumbnails, merch, business): brand kit canvas, https://claude.ai/artifact/Dz6MBS8h84uteSxtT7Eu4Y
-- Here: `logo/` and `graphics/` (SVG), `tokens.json` (colours, type, spacing), `reference/` (what frames must look like).
+- Brand decisions: Claude project doc `claude/brand-sigmoid-horizon.md`.
+- Here: `logo/` (the generic channel icon since 5 Dec, SVG + a 1000 px profile PNG; `logo/profile-options/` has the other candidates), `retired-neon/` (the old Neon Eclipse logo, graphics and reference frames, for re-renders of old videos only), `tokens.json` (the old neon tokens; not a palette for new videos).
+- The design system (https://claude.ai/artifact/PTiYzXYNhYDdL9zgrxrLk6) and the brand kit canvas (https://claude.ai/artifact/Dz6MBS8h84uteSxtT7Eu4Y) still show the Neon Eclipse identity. Don't copy their video look; the new icon is in the canvas's profile pictures page.
 
-## The look in one paragraph
-A dark **void** ground with sparse stars. Near the bottom sits a planet's edge, the **horizon arc**, in the **eclipse gradient** (magenta `#FF2FD0` → ultraviolet `#B05CFF` → horizon-cyan `#22E6FF`, always left to right). A **pink sun ring** (`#FF5ADF`) rises behind it. A thin **cyan trajectory**, a real S-curve, climbs from the planet into the sky and ends in a white point. Every neon line has two soft glow layers and a thin white core. Text is starlight `#F2F7FF` or haze `#A49DC4` on void `#05030B` or night `#0E0A1C`.
+## Never (new videos, captions, thumbnails)
+- **The Neon Eclipse look:** a void/near-black ground with sparse stars, glowing magenta / ultraviolet / cyan lines, the eclipse gradient (`#FF2FD0` > `#B05CFF` > `#22E6FF`), the pink sun ring, the glowing S-curve trajectory, the horizon arc, gradient hook words, the Business series' neon night theme (`LOOK = 'neon'`).
+- **Anything else that reads as "AI aesthetic":** neon glow and bloom, lens flares, purple-blue space gradients, holographic or chrome text, circuit-board patterns, sci-fi HUDs (the cockpit look of 042 stays retired), glowing particles as decoration, glossy generic 3D "tech" scenes.
+- Still: pixel looks (user, 22 Nov), the old navy-and-gold look, copyrighted characters, real brand UIs, real people's faces, emoji or arrows inside the video (the fonts are Latin subsets).
 
-## Must, on every new video
-1. **Colours only from `tokens.json`.** The gradient appears once per frame, on the horizon arc or one highlighted hook word. Sun-pink is only for the ring and for markers on a curve. Topic colours are only for tags.
-2. **Type:** Unbounded (display: hooks and titles, upper case), Inter (captions and body), JetBrains Mono (numbers, counters, labels, sources). The fonts are in `kit/fonts`.
-3. **The round icon on every frame:** top right at x 862, y 236, 128 px (`brand.watermark`). In a series row with a running number at the top right (the Business series), the icon starts the row at the top left (x 48, y 196, 76 px).
-4. **Frame 0:** a topic tag (MATHS, TECH, BUSINESS, SCIENCE, ENERGY) or the series badge; the hook in Unbounded (max 6 words) with one line in the gradient, already moving; the horizon at the bottom wherever the scene allows (`brand.frame0`). HOOKS.md and VIEWS.md still apply.
-5. **Safe zone:** text inside x 90–930 and y 220–1500.
-6. **Seamless loop** (VIEWS.md V6): the last frame is frame 0. Background motion (star twinkle, camera drift) is periodic over the length (`brand.ground(cv, t, loop=length)`).
-7. **Before scheduling:** `python3 kit/brandcheck.py videos/<file>.mp4` must pass (B1 dark ground, B2 icon in place, B3 no off-brand colour areas, B4 loop), next to `kit/hookcheck.py`.
-8. **Topics:** a mix of maths, technology, business, science and energy. AI stays low-key: it can appear inside a story but is never the theme or the default pick. No politics. No asks (no like, follow, share, save or subscribe).
-9. **American audience first** (user, 29 Nov 2026), see the next section. Dollars, imperial units, US dates and spelling, US examples, in the picture, the voiceover and the caption.
+## The rule: the topic picks the look
+Before the script turns into scenes, decide the style from the subject: what would this story look like if a good illustrator drew it for a magazine, a museum or a classroom? Write the choice and the reason in the video's `tests/<id>-<slug>/README.md` and in `posts.csv` (style column / notes).
+
+Starting points (not a fixed list; pick, combine, invent):
+
+| Topic | Style ideas |
+|---|---|
+| Wildlife, biology, nature | field-journal ink and watercolor, natural-history plate, museum diorama |
+| Space, astronomy | vintage star-atlas print, observatory chart, mission-patch flat graphics, paper planetarium (no neon glow) |
+| Money, business, prices | receipts, ledgers, price tags, paper cut-out, the Business paper look |
+| Engineering, physics, how things work | blueprint, workshop/technical drawing, cutaway illustration, clean 3D with real materials |
+| Maths, logic, puzzles | chalkboard, graph paper, whiteboard marker, puzzle-book print |
+| Energy, weather, climate data | bold flat infographic colour, newspaper weather page |
+| Tech, gadgets, the internet | flat product illustration, exploded-view diagram, 90s manual |
+| Everyday life, food, holidays | paper cut-out, flat illustration, comic panels, stop-motion look |
+| Big numbers, records, history | newspaper / archive print, almanac page, museum label |
+
+Styles already tried and their numbers: GROWTH.md format scoreboard (style column). Whiteboard 052, flat rainbow sim 054, bold flat colour 055, chalkboard 058, clean 3D 061, blueprint 064, paper cut-out 067, Business paper look (022, 047-065).
+
+## Keep experimenting (the data decides)
+- Every video logs its style. Each report compares styles on hold1 / hold3 / hold10, average watch, full watch and views against the 5,000 bar.
+- A style that clearly loses people early gets dropped; one that wins gets reused for that kind of topic, not for everything. No style becomes the new house look just because it worked once.
+- The "Is this a business?" series stays in its warm paper look (`LOOK = 'paper'`) because it holds best; a case may try another style if it fits that story better, logged as a test.
+
+## What stays the same on every video
+1. **The channel icon** (since 5 Dec 2026: the generic icon, a flat charcoal disc with a white S-curve rising off a horizon line, `logo/sh-icon.svg`, `kit/brand.py` `icon` / `watermark`): top right at x 862, y 236, 128 px on every frame (`brand.watermark(cv)`), or at the start of the series row in the Business series (x 48, y 196, 76 px, `public/sh-icon.svg`). `light=True` gives ink on paper if the dark disc fights the style. No other logo or brand graphic in the video.
+2. **Safe zone:** text inside x 90-930 and y 220-1500 (platform UI covers the rest).
+3. **Seamless loop** (VIEWS.md V6): the last frame is frame 0; anything that moves on its own is periodic over the length.
+4. **Type:** readable first. Pick fonts that fit the style from `kit/fonts` (Inter for captions and body, JetBrains Mono for numbers; Permanent Marker for marker/whiteboard, Pacifico sparingly; Unbounded only where its wide shapes suit the style). Add a free (OFL) font to `kit/fonts` if a style needs one, with its licence noted in `kit/fonts/README.md`.
+5. **Frame 0, hooks and pacing:** HOOKS.md and VIEWS.md (a moving subject on frame 0, max 6 hook words, a new shot every ~3 s, one question answered at the end). The hook no longer has a "gradient word"; emphasise one word in a way that suits the style (colour, underline, circle, stamp).
+6. **Topics:** maths, technology, business, science and energy. AI stays low-key. No politics. No asks (no like, follow, share, save or subscribe).
+7. **American audience first** (next section).
+8. **Before scheduling:** `python3 kit/brandcheck.py videos/<file>.mp4` must pass (B2 icon, B4 loop, B5 no neon), next to `kit/hookcheck.py`. `--style free` is still accepted and means the same; `--style neon` is retired and refuses to run.
 
 ## American audience first (user, 29 Nov 2026)
 The user: "Make sure the videos are catered towards an American audience first ... we use dollars, we use the imperial system ... the U.S. stuff first." Every new video, caption and YouTube description follows this.
@@ -34,20 +59,12 @@ The user: "Make sure the videos are catered towards an American audience first .
 - **Queue audit:** before a video that is already made goes out, check it for `€`, kilos, meters, `°C`, `DD.MM` dates and non-US wording; re-render it if it fails. Already published videos stay as they are. Posting times are still on the Berlin clock until the user says otherwise.
 
 ## How, per engine
-- **skia-python / PIL videos** (explainers, current-affairs, number facts, puzzles): `kit/brand.py`.
-  - Shapes: `ground`, `horizon(rise=…)`, `trajectory(p=…)` (draws itself; use `logistic01` easing), `eclipse_ring`, `icon` and `watermark`.
-  - Type: `hook` (one gradient line), `gradient_text`, `text`, `label`, `big_number(base, exp)`, `progress_bar`, `source_chip`, `topic_tag`, `series_badge`.
-  - Templates: `frame0`, `data_frame`, `chapter_frame`, `sponsor_frame`. `python3 kit/brand.py demo <dir>` renders the reference frames.
-  - Surfaces: `new_frame()`; `to_pil()` / `to_rgb()` to hand frames to `kit.Writer`.
-  - `kit.py`'s old colour names (BG_TOP/BG_BOT, GOLD, PINK, CYAN, MUTED) now hold brand values, and `hook.py` draws in Unbounded on a night panel. Old renders can use `OLD_*`.
-- **041 / 042 explainer engine** (`tests/041-p-vs-np/`): style C "neon 3D" is the starting point. Use brand colours and fonts (Unbounded / Inter / JetBrains Mono instead of Space Grotesk), add the icon and the topic tag, and put the horizon in the opening and closing frame. **The cockpit HUD look (042) is retired for new videos.**
-- **"Is this a business?" (Remotion):** `series/is-this-a-business/src/theme.ts` has `LOOK = 'neon'`. That gives the night version of the same house and cast: lavender line art on dark walls, Jonas in cyan, and the brand UI (night caption cards, icon + series row, mono counter with the gradient, sun-pink tags, night end card). In new scenes use only `C.*`, `BRAND.*` or `nc(paperHex, neonHex)`, never a bare hex. In the neon look `C.white` is a night panel, `C.ink` is the light line and text colour, `C.shade` dims the frame, and `HARD_SHADOW` is a glow. Copy the newest case (`src/Case3P1.tsx`) as the template. References: `reference/business-neon-*.jpg`.
-- **Blender:** a void world with emissive materials in brand colours only. The icon, tag and type go on as an overlay with `kit/brand.py`.
+- **skia-python / PIL videos** (explainers, trend videos): draw the style yourself in the video's own `render.py` with its own palette. From `kit/brand.py` use only the neutral pieces: `watermark` / `icon`, `text` / `label` (pass `rgb=`), `SAFE`, `new_frame`, `to_pil` / `to_rgb`, `sigmoid_pts` / `path_of` / `circle_path`. Its neon pieces (`ground`, `horizon`, `trajectory`, `eclipse_ring`, `glow_stroke`, `gradient_text`, `hook`, `frame0`, `data_frame`, `chapter_frame`, `sponsor_frame`, `icon_neon`) are for re-rendering old videos only. `kit/hook.py` (`stamp`, `countdown`, `hook_sfx`) still works; restyle its panel colours to the video's palette instead of the night panel.
+- **041 / 042 explainer engine** (`tests/041-p-vs-np/`): the scene and camera code can be reused; its neon 3D style and the cockpit HUD are retired, so give it a new style.
+- **"Is this a business?" (Remotion):** `LOOK = 'paper'` in `series/is-this-a-business/src/theme.ts`. Never `'neon'` for a new case. In new scenes use only `C.*`, `BRAND.*` or `nc(paperHex, neonHex)`, never a bare hex (see the series README); copy the newest case as the template.
+- **Blender:** real materials and lighting that fit the story (wood, metal, paper, water, daylight); no emissive neon worlds. The icon goes on as an overlay (`kit/brand.py` `watermark`).
 
-## Never
-- The old looks: warm paper, the navy gradient with gold `#FFD36B`, the cockpit HUD green, pixel art, the Silkscreen font.
-- Emoji or arrows inside the video (the fonts are Latin subsets).
-- Thick, flat strokes for the trajectory or the horizon. They are thin lines of light with glow.
-
-## Reference frames (`reference/`)
-`hook.jpg` (frame 0), `data.jpg` (data callout), `chapter.jpg` (chapter card), `sponsor.jpg` (sponsor card, always disclosed), and `business-neon-0s/6s/19s.jpg` (the Business series in the neon look). New videos should look like they belong next to these.
+## Videos made before 5 Dec 2026
+- Published videos stay as they are.
+- Already queued: 066 "How old is this fish?" (neon) goes out as queued by the user's call (5 Dec). 062, 064, 065 and 067 are non-neon but carry the old neon icon in the corner; they go out as queued and are not re-checked.
+- YouTube backlog: don't send neon-look videos (040, 041, 042's neon 3D version, 044, 046, 050, 053, 057, 060, 063, 066, the neon Business cases 034/038/043/045/048 and the neon-only versions of 047/049/051) to YouTube any more; pick non-neon videos instead.

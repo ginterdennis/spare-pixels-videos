@@ -1,6 +1,14 @@
-"""Sigmoid Horizon brand kit for videos: the Neon Eclipse look, in skia-python.
+"""Sigmoid Horizon brand kit for videos, in skia-python.
 
-Every new video uses this (rules: brand/README.md). It draws the brand's pieces onto a skia canvas of
+5 Dec 2026 (user): THE NEON ECLIPSE LOOK IS HALTED for new videos ("synonymous with AI slop content").
+Each video now gets the style that fits its topic (brand/README.md). From this file, new videos use only
+the neutral pieces: `icon` / `watermark` (the generic channel icon since 5 Dec), `text`, `label`,
+`SAFE`, `new_frame`, `to_pil` / `to_rgb`, `sigmoid_pts` / `path_of` / `circle_path`, `ease` helpers, always
+with the video's own palette (pass rgb=...). The neon pieces below (ground, horizon, trajectory,
+eclipse_ring, glow_stroke, gradient_text, hook, frame0, data/chapter/sponsor frames, icon_neon) stay
+only so old videos can be re-rendered.
+
+Originally (28 Nov 2026) it drew the brand's pieces onto a skia canvas of
 1080 x 1920 so any renderer can use them: the ground (void + sparse stars), the horizon (planet edge in
 the eclipse gradient with the pink sun ring rising behind it), the trajectory (an S-curve that draws
 itself), the eclipse ring, the round icon (watermark), topic tags, series badges, the hook, big
@@ -13,7 +21,7 @@ numbers, labels, a progress bar and a source chip.
              bar=("BATTERY", 0.8, "80%"))
     img = B.to_pil(surf)            # PIL image for kit.Writer, or B.to_rgb(surf) for a numpy array
 
-`python3 kit/brand.py demo <outdir>` renders the reference frames (brand/reference/*.png).
+`python3 kit/brand.py demo <outdir>` renders the old neon reference frames (brand/retired-neon/reference/*.png).
 Fonts: Unbounded (display), Inter (text), JetBrains Mono (numbers, labels) in kit/fonts.
 """
 import functools
@@ -234,8 +242,31 @@ def eclipse_ring(cv, cx, cy, r, a=1.0, w=6.0, dot=True):
 
 
 # ---------------------------------------------------------------- the icon / watermark
-def icon(cv, x, y, size, mono=None, a=1.0, ground_disc=True):
-    """The round Neon Eclipse icon (matches brand/logo/sh-icon.svg): the full scene, as on the YouTube
+# the generic channel icon (user, 5 Dec 2026: "a more generic profile picture"); = brand/logo/sh-icon.svg
+ICON_INK = (23, 23, 23)        # #171717 disc
+ICON_MARK = (255, 255, 255)    # white S-curve + horizon line
+
+
+def icon(cv, x, y, size, mono=None, a=1.0, ground_disc=True, light=False):
+    """The round channel icon since 5 Dec 2026: a flat charcoal disc with a white S-curve (logistic) rising
+    off a horizon line. No glow, no gradient. light=True gives ink on warm paper (#F2EEE6). mono = an RGB
+    for a one-colour mark without the disc. Same geometry as brand/logo/sh-icon.svg (1000-unit box)."""
+    s = size / 1000.0
+    cv.save()
+    cv.translate(x, y)
+    cv.scale(s, s)
+    disc, ink = (ICON_INK, ICON_MARK) if not light else ((242, 238, 230), ICON_INK)
+    if mono:
+        ink = mono
+    elif ground_disc:
+        cv.drawCircle(500, 500, 500, paint(disc, a))
+    cv.drawLine(215, 707, 785, 707, paint(ink, a, stroke=24))
+    cv.drawPath(path_of(sigmoid_pts(235, 632, 765, 292, k=5.0, n=240)), paint(ink, a, stroke=78))
+    cv.restore()
+
+
+def icon_neon(cv, x, y, size, mono=None, a=1.0, ground_disc=True):
+    """RETIRED 5 Dec 2026 (old re-renders only). The round Neon Eclipse icon (matches brand/retired-neon/logo/sh-icon.svg): the full scene, as on the YouTube
     banner (thin lines, two-layer glow, white cores), cropped to a circle. mono = an RGB for one-colour."""
     s = size / 1000.0
     cv.save()
@@ -489,6 +520,6 @@ def demo(outdir):
 
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "demo":
-        demo(sys.argv[2] if len(sys.argv) > 2 else "brand/reference")
+        demo(sys.argv[2] if len(sys.argv) > 2 else "brand/retired-neon/reference")
     else:
         print(__doc__)
