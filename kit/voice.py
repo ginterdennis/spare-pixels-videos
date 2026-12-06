@@ -171,7 +171,9 @@ def speakable(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-_ALIAS = {"kilometers": "km", "kilometer": "km", "kilometres": "km", "kilometre": "km", "tonnes": "tons"}
+_ALIAS = {"kilometers": "km", "kilometer": "km", "kilometres": "km", "kilometre": "km", "tonnes": "tons",
+          # 6 Dec: homophones Whisper can't tell apart ("braking distance" heard as "breaking distance": 5 retakes)
+          "breaking": "braking", "break": "brake", "breaks": "brakes"}
 
 
 def _words(s):

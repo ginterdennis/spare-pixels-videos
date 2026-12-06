@@ -1,0 +1,85 @@
+# Series "What would I need that for?" (user, 5-6 Dec 2026; YouTube-only test)
+
+**The idea (user, 5 Dec):** the question a kid asks in class ("Why would I go to school and learn multiplication? ...
+Why would I want to learn about the sigmoid curve?"), answered with what the topic lets us do in real life. The user
+wants to motivate people, teens first, to study this stuff. Refined with the user the same evening:
+
+- **Lead with "you", end with "us".** The personal angle comes first, because "someone else will invent it" kills the
+  "humanity" angle on its own. The promise is not "you'll use this someday" but "this is already being used on you"
+  (the store, the credit card company, your car, your earbuds); nobody else can drive or shop for you. The "what
+  humanity built with it" angle is one beat near the end.
+- **Be honest.** Teens can smell a "stay in school" lecture. Every episode ends on the same verdict stamp, with an honest
+  answer: "YOU'LL USE IT: EVERY TIME YOU DRIVE / EVERY WEEK / ONCE A YEAR / ONLY IF YOU BUILD ROCKETS". If a topic is
+  rarely used in daily life, say so; that honesty is the point and gives people something to argue about in comments.
+
+## Where and how often (user, 6 Dec 2026)
+- **YouTube Shorts only, for now** ("let's post this series on YouTube for now and see if it catches on, and then we
+  can extend it"). Not on TikTok or Instagram until the user says so.
+- **One episode a day in YouTube slot A** (the slot that used to go to puzzles and the backlog; guessing games are
+  retired on every channel since 6 Dec). Slot B stays the day's current-affairs explainer. Slots drift +10 min a day
+  (Buffer Free's rolling 24 h limit, GROWTH.md "Publishing").
+- **When it has "caught on" (proposal, the user decides):** after 5-7 episodes, compare their YouTube views at 48 h
+  with the channel's best Shorts (018 1,917; 029 v2 1,399; 022 v2 1,201; 057 1,182). If the median episode reaches
+  1,000+ or any episode passes 5,000, tell the user in the next report and propose extending the series to TikTok and
+  Instagram. Don't extend it on your own.
+
+## The episode formula (25-50 s; the length follows the script)
+1. **Frame 0:** the kid's question in 6 words or fewer, handwritten on a homework page, one word circled in red pen
+   and highlighted ("WHY WOULD I NEED SQUARES?"), with something already moving (the doodle car in the margin).
+   The narrator reads the question at 0.00 s.
+2. **By ~2.5 s:** the stakes, not the answer (a red stamp: "STOP IN TIME?").
+3. **The middle:** one everyday example, step by step, with a running number (SPEED / BRAKING DISTANCE counter).
+   The 041 playbook: every visual lands on its word, a new beat every 2-4 s.
+4. **Why it works,** in one plain sentence (twice the speed = four times the energy).
+5. **Zoom out, one beat:** what humanity built with it (road engineers' sight-distance rule).
+6. **Verdict stamp** + the last line runs into the first ("...Remember that the next time someone asks." >
+   "Why would I ever need squares?"): a seamless loop back to frame 0.
+- Narration: claude/narration-rules.md (full connected sentences, name each measure once and keep the name, don't read
+  out arithmetic the screen shows, no tightening or tempo-up, ~0.4 s between sentences).
+- US first: dollars, imperial units, US school words ("Algebra 1", "AP Bio", "a learner's permit"), US sources.
+- No politics (an episode on tax brackets explains the mechanism only, never whether rates should change).
+- No asks. At most one comment question in the description ("Would you have guessed 90 feet?").
+
+## The look: a homework notebook (`notebook.py`)
+Cream notebook paper with blue rules, a red margin line and binder holes (graph paper for the maths scenes), blue
+ballpoint handwriting (Kalam, `kit/fonts`, OFL), pencil grey, the teacher's red pen (rings, check marks, the stamp) and
+a yellow highlighter; everything wobbles slightly at 8 fps like a hand drawing (periodic, so the loop never jumps).
+The pencil series tag "WHAT WOULD I NEED THAT FOR? #N" sits top left; the generic channel icon top right
+(`brand.watermark`). It fits the brand rule "maths = graph paper / chalkboard" and is the series' fixed look, like the
+Business series' paper look. Log the style as "notebook" in posts.csv.
+
+## Voice
+- **Series voice: "ethan"** (Fish Audio, "a curious explainer") when the Fish key works; **A+ as the fallback**
+  (episode 1 went out with A+ because the key was not in that session). If the user picks a winner of the narrator A/B
+  test, the series switches to the winner. `NARRATOR = "..."` in each episode's `lines.py`; every script calls
+  `voice.use(NARRATOR)` first.
+
+## How to make an episode (copy ep01)
+`series/what-would-i-need-that-for/epNN-<slug>/`: `lines.py` (NARRATOR + LINES) > `python3 words.py` (takes + Whisper
+word times > words.json) > `timing.py` (T, A anchors) > `python3 render.py stills` (look at it) > `render.py part K 2`
+for K = 0, 1 (in parallel) > `render.py concat 2` > `python3 audio.py` > `bash mux.sh` > `kit/hookcheck.py` +
+`kit/brandcheck.py` > `videos/<id>-wwintf-<slug>.mp4`, commit, push, Buffer.
+- **YouTube post** (CLAUDE.md step 8): channel `6b0a92b68541f09ecbd07cf2`, title = the hook question (e.g. "Why would I
+  ever need squares?"), categoryId "27" (Education), madeForKids false, isAiGenerated true (narrator voice), description
+  = hook line + 1-3 lines of context with the sources and caveats + at most one comment question + 4-5 hashtags ending
+  with #shorts (e.g. #math #whatwouldineedthatfor #learnontiktok is TikTok-only: don't use it here).
+- **Log:** posts.csv series `WWINTF`, part = episode number, notes: style notebook, voice, YouTube Buffer id, sources.
+
+## Episodes (used and queued; pick the next unused one, best first)
+| # | Topic (school) | You (the stakes) | Us (zoom out) | Verdict | Status |
+|---|---|---|---|---|---|
+| 1 | Squares (pre-algebra) | Braking distance: 45 ft at 30 mph, ~180 ft at 60 (4x, not 2x) | Road engineers' sight-distance rule (AASHTO: 1.075 V² / a) | Every time you drive | **068, YouTube Sun 6 Dec 12:10** |
+| 2 | Percentages | "40% off, then 20% off" is 52% off, not 60% | Every interest rate and price tag runs on percentages | Every time you shop | queued |
+| 3 | Exponents | A credit card balance at ~20%+ APR when you only pay the minimum (check the Fed G.19 rate) | Viral growth, pandemics | Every month you have a card | queued |
+| 4 | Algebra 1 | "Should I turn down a raise so I don't jump a tax bracket?" No: only the dollars above the line pay the higher rate (IRS brackets for the year) | How every paycheck's withholding is computed | Every paycheck | queued |
+| 5 | Logarithms | Earbuds at 100 dB vs 85 dB: every +3 dB halves the safe listening time (NIOSH: 85 dBA for 8 h, so 100 dB is ~15 min) | Earthquake magnitudes, pH | Every time you turn it up | queued |
+| 6 | Area (pi r²) | One 18-inch pizza has more pizza than two 12-inch ones | Pipe sizes and water flow | Every pizza night | queued |
+| 7 | Pythagorean theorem | TV sizes are diagonals: a 65-inch has ~40% more screen than a 55-inch | Carpenters square a corner with 3-4-5 | Every time you buy a screen | queued |
+| 8 | Probability (Bayes) | Why a positive test for a rare condition can still probably be a false alarm | Spam filters | Rarely, but it matters when it does | queued |
+| 9 | Electricity (P = V x I) | Space heater + hair dryer on one 15-amp circuit trips the breaker (1,500 W + 1,875 W > 1,800 W at 120 V) | The power grid | Every winter morning | queued |
+| 10 | Slope | Wheelchair ramps: 1 inch of rise per foot of ramp (ADA 1:12) | Road grades, roofs | Only if you build | queued |
+| 11 | Mean vs median | "Average salary" jumps when one billionaire walks in; the median doesn't | How the Census reports household income | Every time you read a headline | queued |
+| 12 | Big numbers | A million seconds is 11.6 days; a billion is 31.7 years | Distances in space | Every time a headline says billion | queued |
+| 13 | The sigmoid curve (flagship; the channel's name) | Learning guitar or lifting feels flat, then takes off, then levels off; most people quit right before the bend | How phones and EVs spread | Every time you start something new | queued (save for when the format has proven itself) |
+
+Every number above must be checked with a web search (US sources) before it goes into an episode.
