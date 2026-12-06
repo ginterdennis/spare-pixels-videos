@@ -1,5 +1,7 @@
 # "Is this a business?" (story series in cases, one new case a day since 26 Nov; case 1 = laundry, Parts 1-5; case 2 = the parcel; case 3 = locked out). Case list: `CASES.md`
 
+> **Since 8 Dec 2026 (user, 6 Dec): every other day.** The 20:25 slot alternates with the sister series "Worth paying for?" (`series/worth-paying-for/README.md`: why paying someone can leave both sides better off), which is built in this Remotion project too (files `*_wN.py`, `src/WorthN.tsx`, `src/worth/`).
+
 Inspired by the format of an illustrated "would anyone pay for this?" story series the user sent on 20 Nov 2026. Our story, character, art and music are original.
 How it works: Part 1 tells an everyday problem as a micro-story, Part 2 shows a small fix, Part 3 asks whether people would pay for it. Each part ends on a "Next · Part n" card.
 

@@ -6,6 +6,8 @@
 
 > **User, 30 Nov 2026 (late evening): under 5k views is not acceptable; 3 a day = 12:55 trend experiment + 16:25 current-affairs explainer + 20:25 one "Is this a business?" case; styles: since 5 Dec no neon at all, every video in the style that fits its topic, Business stories in the paper look; the full report with actions every 2 days (GROWTH.md "Reports and actions").**
 
+> **6 Dec 2026 (user): the 20:25 Business slot alternates day by day between "Is this a business?" and the new series "Worth paying for?"** (pay vs do it yourself: where the value comes from; starts Tue 8 Dec with the bike episode). Rules: `series/worth-paying-for/README.md`, GROWTH.md section "Worth paying for?".
+
 > **American audience first since 29 Nov 2026 (user): dollars, imperial units (feet, miles, pounds, gallons, °F), US dates and spelling, US examples and sources, in the picture, voiceover and caption.** Binding rules: `brand/README.md` "American audience first". Check every video, caption and YouTube description for €, kilos, meters, °C and DD.MM before scheduling; re-render if it fails.
 
 > **Goal since 27 Nov 2026 (user): views, 50,000+ on a video.** Read `VIEWS.md` before making or scheduling anything. Where it differs from older rules (here, in GROWTH.md, HOOKS.md or a scheduled task's prompt), VIEWS.md wins: one question answered at the end (the 2-3 s beat raises the stakes, it is not the answer), a running number, 18-24 s, no like/share/follow asks but a seamless loop back to frame 0 (V6), narration in full sentences, explainers built like "The 041 playbook" in VIEWS.md, two "Is this a business?" case openers a day (TikTok 12:55 + 20:25), no new 3-round videos.

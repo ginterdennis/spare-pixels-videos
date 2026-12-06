@@ -2,7 +2,7 @@
 
 > **US-first (user, 29 Nov 2026):** every new case uses US dollars, imperial units and a US setting (US prices from US sources). Cases 1-4 in the table below are in euros and metric and stay as published; case 5 (045) was still unposted on 29 Nov, so the 29 Nov run re-made it in US units (`videos/045-biz-case5-water-us.mp4`) per the queue audit in `brand/README.md`. Planned cases are converted to US when they are made. See `brand/README.md` "American audience first".
 
-Rule (user, 26 Nov 2026): one Business video every day (TikTok 20:25, IG 20:55). Default = a NEW everyday case built like 022 (problem a stranger gets in 3 s, escalating counter/stakes, the small business idea as the twist, a rough cost receipt with checked prices, "Comment YES or NO", voice A+, 15-27 s). A case gets a follow-up only with 1,000+ views or 5+ new followers. **Never repeat a case.** Add every new case here the day it is made.
+Rule (user, 26 Nov 2026): one Business video every day (TikTok 20:25, IG 20:55). **Since 8 Dec (user, 6 Dec) "Is this a business?" has that slot every other day; the new series "Worth paying for?" (`series/worth-paying-for/`) has the days in between** (Tue 8 = its episode 1, Wed 9 = case 14, ...). Default = a NEW everyday case built like 022 (problem a stranger gets in 3 s, escalating counter/stakes, the small business idea as the twist, a rough cost receipt with checked prices, "Comment YES or NO", voice A+, 15-27 s). A case gets a follow-up only with 1,000+ views or 5+ new followers. **Never repeat a case.** Add every new case here the day it is made.
 
 ## Used
 | Case | Video(s) | Problem (hook) | Business idea | Counter | Result |
