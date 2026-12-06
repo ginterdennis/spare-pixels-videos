@@ -8,7 +8,11 @@ Facts (checked 5 Dec 2026):
 - US bike shops, building a boxed bike: UC San Diego Campus Bike & Skate $120; Smart Cycles (Norwalk, CT) from $99;
   Aaron's Bicycle Repair (Seattle area) basic factory assembly $75.
 Story/fiction: 9 PM start, "30 minutes" on the box, the 84 parts, the wordless instructions, the missing screw,
-the backwards handlebars at 1 AM, the 10 apartments (40 hours), Jonas's $40 a gift = $400."""
+the backwards handlebars at 1 AM, the 10 apartments (40 hours), Jonas's $40 a gift = $400.
+v2 (6 Dec 2026, user): re-voiced with Fish "adrian" (narrator A/B test), untouched takes and ~0.4 s between
+sentences (claude/narration-rules.md); the video gets as long as the script needs."""
+NARRATOR = "adrian"
+GAP1, GAP2 = 0.2, 0.2          # cut after a line, next line after the cut (0.4 s between sentences)
 LINES = [
     ("hook", "How one bike became 4 hours."),
     ("parts", "The box said 30 minutes, but it had 84 parts."),

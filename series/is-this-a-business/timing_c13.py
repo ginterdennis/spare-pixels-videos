@@ -1,7 +1,9 @@
 """Scene times for Case 13 (src/c13p1.json) from the measured voice lines (lines_c13.words.json).
-Target <= 22 s, stamp + new shot at 1.4 s (A9), a new shot about every 2-3 s through second 10,
+v1 target <= 22 s (v2, 6 Dec: Adrian, untouched takes, 0.4 s between lines; the length follows the script), stamp + new shot at 1.4 s (A9), a new shot about every 2-3 s through second 10,
 HIS PAY in the last ~3 s, then the loop (no ask line)."""
 import json, re
+import narrator
+L = narrator.lines("lines_c13.py")
 W = json.load(open("lines_c13.words.json"))
 NUM = {"one": "1", "four": "4", "ten": "10"}
 
@@ -17,10 +19,10 @@ def wt(k, word, occ=0):
     return hits[occ]
 
 
-G1, G2 = 0.05, 0.06                                     # cut after a line, next line after the cut (>= voice.place gap 0.1)
+G1, G2 = L.GAP1, L.GAP2                                  # cut after a line, next line after the cut (v2: 0.2 + 0.2 = 0.4 s)
 T = {"reveal": 1.4}
 T["h1"] = round(d("hook"), 2)                            # the hook card stays while the hook is spoken
-b0 = d("hook") + 0.11                                    # "The box said 30 minutes, but it had 84 parts."
+b0 = d("hook") + G1 + G2                                 # "The box said 30 minutes, but it had 84 parts."
 T["b0"] = round(b0, 2)
 T["w30"] = round(b0 + wt("parts", "30"), 2)
 T["wbut"] = round(b0 + wt("parts", "but"), 2)

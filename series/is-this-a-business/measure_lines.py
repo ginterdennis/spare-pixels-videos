@@ -1,10 +1,19 @@
-"""python3 measure_lines.py lines_c6.py -> tight A+ takes (vo_tight) + durations + Whisper word times -> <name>.words.json"""
-import json, os, sys, importlib.util
-import vo_tight  # noqa: F401
-import voice, numpy as np
-from voice import SR
+"""python3 measure_lines.py lines_c13.py -> takes + durations + Whisper word times -> <name>.words.json
+Since 6 Dec: if the lines file sets NARRATOR (ethan / adrian / A+), that voice is used, untouched (no tightening,
+no tempo-up). Old lines files without NARRATOR keep the old tight A+ takes (vo_tight), for re-renders only."""
+import json, sys
+import numpy as np
+import narrator
+
 f = sys.argv[1]
-spec = importlib.util.spec_from_file_location("L", f); L = importlib.util.module_from_spec(spec); spec.loader.exec_module(L)
+L = narrator.lines(f)
+if getattr(L, "NARRATOR", None):
+    narrator.setup(f)
+else:
+    import vo_tight  # noqa: F401  (legacy A+ cases only)
+import voice
+from voice import SR
+
 out = {}
 for k, text in L.LINES:
     x = voice.say(text)
@@ -15,4 +24,5 @@ for k, text in L.LINES:
     words = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
     out[k] = {"dur": round(len(x) / SR, 3), "text": text, "words": words}
     print(f"{k:8s} {len(x)/SR:5.2f}s  " + " ".join(f"{w}@{s:.2f}" for w, s, _ in words), flush=True)
+out["_narrator"] = voice.current() if getattr(L, "NARRATOR", None) else "A+ (tight)"
 json.dump(out, open(f.replace(".py", ".words.json"), "w"), indent=1)

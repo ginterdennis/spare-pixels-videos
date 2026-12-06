@@ -1,6 +1,6 @@
 """Case 13: the narrator cues (shared with audio_c13p1.py) and the A8 word-by-word captions.
 python3 caps_c13.py -> src/c13caps.json: chunks of 1-3 words with Whisper word times of the final voice track
-(each tight A+ take is placed at its cue time unchanged, so take-relative Whisper times + cue = track times;
+(each take is placed at its cue time unchanged, so take-relative Whisper times + cue = track times;
 verify_caps_c13.py re-checks them against Whisper on the rendered narration)."""
 import json, re, importlib.util
 
@@ -19,7 +19,7 @@ def load_lines():
 
 
 def cues(T, TX):
-    G2 = 0.06                                               # as in timing_c13.py
+    G2 = _mod().GAP2                                        # as in timing_c13.py
     return [
         (0.0, TX["hook"]),
         (T["b0"], TX["parts"]),
@@ -101,7 +101,7 @@ def build(placed, W, keys, T):
 
 
 if __name__ == "__main__":
-    import vo_tight  # noqa: F401  (tight takes, the same ones audio_c13p1.py uses)
+    import narrator; narrator.setup("lines_c13.py")         # v2: Fish "adrian", the same takes audio_c13p1.py uses
     from voice import place
     T = json.load(open("src/c13p1.json"))
     W = json.load(open("lines_c13.words.json"))

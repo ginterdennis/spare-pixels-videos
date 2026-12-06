@@ -1,10 +1,10 @@
-"""Case 13 ("How one bike became 4 hours.") score + sound design + narrator (voice A+, tightened +10%),
+"""Case 13 ("How one bike became 4 hours.") score + sound design + narrator (v1: voice A+ tightened +10%; v2, 6 Dec: Fish "adrian"),
 synced to src/c13p1.json -> out/c13p1.wav (+ out/c13p1_voice.wav, the narration alone, for verify_caps_c13.py).
 Loop: the bed is stretched to exactly 10 bars (F C Dm Bb x 2.5), so the last bar is C and resolves into the F of
 frame 0, where hook_sfx hits; a whoosh runs from the receipt into the seam. No ask line (caption only)."""
 import json
 import numpy as np
-import vo_tight  # noqa: F401  (patches voice.say: inner pauses cut, 10% faster, Whisper re-check)
+import narrator; narrator.setup("lines_c13.py")   # v2 (6 Dec): Fish "adrian", untouched takes, Whisper re-check
 import audio_lib
 from audio_lib import *
 from hook import hook_sfx

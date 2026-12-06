@@ -1,8 +1,8 @@
 {
- "file": "videos/065-biz-case13-bike-assembly.mp4",
+ "file": "videos/065-biz-case13-bike-assembly-v2.mp4",
  "hook": "How one bike became 4 hours.",
  "reveal_s": 1.4,
- "length_s": 21.87,
+ "length_s": 28.63,
  "thumbnail_offset_ms": 300,
  "voiced": true,
  "tiktok_title": "How one bike became 4 hours",
@@ -39,10 +39,11 @@
   }
  ],
  "checks": [
-  "hookcheck --hook \"How one bike became 4 hours.\" --reveal 1.4: PASS H1 6 words, PASS H2 motion 16.1/14.3/41.4, PASS H3 peak -1.5 dB, PASS H4 reveal 1.4 s, PASS H6 luma std 55",
-  "brandcheck --style free: PASS B2 icon match 0.98, PASS B4 loop first vs last frame 2.1 (max 14); all passed",
-  "A8 captions vs Whisper on the final narration track: 51 of 51 words matched, mean |offset| 0.035 s, max 0.32 s (verify_caps_c13.py)",
-  "Loudness -14.8 LUFS integrated; audio AAC 48 kHz; 1080x1920 30 fps H.264, 21.87 s"
+  "v2 (6 Dec 2026): hookcheck --hook \"How one bike became 4 hours.\" --reveal 1.4: PASS H1 6 words, PASS H2 motion 16.1/14.3/41.4, PASS H3 peak -1.5 dB, PASS H4 reveal 1.4 s, PASS H6 luma std 55",
+  "v2: brandcheck (default: icon + loop + no neon): PASS B2 icon match 1.00 (new generic icon), PASS B5 no neon 0 of 4 frames, PASS B4 loop first vs last frame 2.3 (max 14)",
+  "v2: A8 captions vs Whisper on the final narration track: 51 of 51 words matched, mean |offset| 0.029 s, max 0.29 s (verify_caps_c13.py)",
+  "v2: loudness -15.0 LUFS integrated; audio AAC 48 kHz; 1080x1920 30 fps H.264, 28.63 s",
+  "v1 (5 Dec, voice A+ tight, 21.87 s, old icon): hookcheck PASS, brandcheck PASS (icon 0.98), captions 51/51 (0.035 s), -14.8 LUFS"
  ],
- "notes": "isAiGenerated true (voice A+). No ask anywhere in the video or voice; the YES/NO question is only in the captions. Frame 0 has no comment question. Stamp '84 PARTS!' + cut to the parts on the floor at 1.4 s (A9); word-by-word captions (A8); HIS PAY $400 lands 2.2 s before the end, then the loop into the box. YouTube category 27 (Business)."
+ "notes": "v2 (6 Dec 2026, user): re-voiced with Fish 'adrian' (narrator A/B test; Monday's explainer gets 'ethan'), untouched takes and 0.4 s between sentences (claude/narration-rules.md), so 28.6 s instead of 21.9 s; scenes and word captions re-timed to Adrian's words; re-rendered with the new generic channel icon. isAiGenerated true (voice adrian). No ask anywhere in the video or voice; the YES/NO question is only in the captions. Frame 0 has no comment question. Stamp '84 PARTS!' + cut to the parts on the floor at 1.4 s (A9); word-by-word captions (A8); HIS PAY $400 lands 2.2 s before the end, then the loop into the box. YouTube category 27 (Business)."
 }
