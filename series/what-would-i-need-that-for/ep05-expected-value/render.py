@@ -1,5 +1,5 @@
-"""Episode 5 "Why would I need expected value for?" (series "What would I need that for?" #5, 10 Dec 2026).
-The first episode on the 10 Dec formula (user): hook "Why would I need X for?" + red stamp "EVERY TIME YOU CHECK
+"""Episode 5 "What would I ever need expected value for?" (series "What would I need that for?" #5, 10 Dec 2026).
+The first episode on the 10 Dec formula (user): hook "What would I ever need X for?" + red stamp "EVERY TIME YOU CHECK
 OUT", two teen examples (a $2 Powerball ticket; an insurance plan on a $1,000 laptop), the laptop example taken
 further into BUY IT (you couldn't replace it) vs SKIP IT (cheap things: you come out ahead over time), one adult-life
 beat (car warranty, rental-car counter, insurance deductible), a clear takeaway, seamless loop. Facts: lines.py.
@@ -23,7 +23,9 @@ A = dict(
     multiply=wt("lotto", "times"), add=wt("lotto", "add"), p32=wt("lotto", "32"),
     jackpot=wt("lotto", "jackpot"), p292=wt("lotto", "292"),
     laptop=wt("plan1", "laptop"), p25=wt("plan1", "25"), p250=wt("plan1", "250"),
-    half=wt("plan2", "half"), p125=wt("plan2", "125"), repairs=wt("plan2", "repairs"),
+    chance=wt("plan2", "chance"), half=wt("plan2", "half"), p125=wt("plan2", "125"),
+    pay2=wt("plan2", "pay", occ=1), avg2=wt("plan2", "average"), bexp=wt("buy", "expected"), bad=wt("buy", "bad"),
+    trust=wt("skip", "trust"),
     breaks=wt("buy", "breaks"), afford=wt("buy", "afford"), worth=wt("buy", "worth"), average=wt("buy", "average"),
     disaster=wt("buy", "disaster"),
     p10=wt("skip", "10"), earbuds=wt("skip", "earbuds"), skipit=wt("skip", "skip"), ten=wt("skip", "plans"),
@@ -35,7 +37,7 @@ A = dict(
 A["stamp"] = A["every"] - 0.05
 CFG = dict(title="AP Stats homework: expected value",
            probs=["1)  1/2 x $10 = $5", "2)  1/6 x $6 = $1", "3)  1/10 x $300 = $30", "4)  E = sum of (p x payout)"],
-           checks=3, hook1="WHY WOULD I NEED", hook2="EXPECTED VALUE FOR?", hl="EXPECTED VALUE", size1=90, size2=78)
+           checks=3, hook1="WHAT WOULD I EVER NEED", hook2="EXPECTED VALUE FOR?", hl="EXPECTED VALUE", size1=70, size2=80)
 BLUE = (60, 110, 200)
 
 
@@ -214,11 +216,16 @@ def scene_plan(cv, t, a=1.0):
     sz = 96 * (1 + 0.08 * bump)
     hand(cv, E.money(v), 600, 418 + sz + 4, sz, RED, kp)
     hand(cv, "= 25% OF THE PRICE", 600, 590, 38, PENCIL, prog(t, A["p25"] - 0.1, 0.3))
-    # the $250 bar splits: at least half stays with the store, $125 or less comes back
-    kb = prog(t, T["plan2"] - 0.1, 0.35)
-    x0, x1, y0, h = 160, 920, 880, 110
+    # the formula, then the $250 bar splits: the store keeps at least half, the expected value is $125 or less
+    kf = prog(t, A["chance"] - 0.5, 0.35)
+    if kf > 0:
+        highlight(cv, 150, 735, hand_w("EXPECTED VALUE =", 54) + 20, 60, kf)
+        hand(cv, "EXPECTED VALUE =", 160, 780, 54, INK, kf)
+        hand(cv, "CHANCE IT BREAKS  x  REPAIR COST", 160, 850, 46, INK, prog(t, A["chance"] - 0.1, 0.4))
+    kb = prog(t, A["half"] - 0.6, 0.35)
+    x0, x1, y0, h = 160, 920, 960, 110
     if kb > 0:
-        hand(cv, "YOUR $250", 160, 850, 40, INK, kb)
+        hand(cv, "YOU PAY $250", 160, 940, 40, INK, kb)
         box(cv, x0, y0, (x1 - x0) * kb, h, INK, 6, 1, 640)
     ks = prog(t, A["half"] - 0.1, 0.5)
     if ks > 0:
@@ -231,13 +238,17 @@ def scene_plan(cv, t, a=1.0):
     if kr > 0:
         xm = (x0 + x1) / 2
         cv.drawRect(skia.Rect.MakeXYWH(xm + 3, y0 + 3, (x1 - xm - 6) * kr, h - 6), P((150, 185, 235), 0.8))
-        hand(cv, "BACK TO YOU", xm + 20, y0 + 72, 40, DARK, kr)
+        hand(cv, "EXPECTED VALUE", xm + 16, y0 + 72, 40, DARK, kr)
         hand(cv, "$125 OR LESS", x1, y0 + h + 64, 42, BLUE, kr, align="r")
-    kq = prog(t, A["repairs"] - 0.1, 0.3)
-    hand(cv, "(AS REPAIRS)", x1, y0 + h + 112, 34, PENCIL, kq, align="r")
+    kc = prog(t, A["pay2"] - 0.1, 0.3)
+    if kc > 0:
+        hand(cv, "PAY $250", 160, 1290, 58, INK, kc)
+        hand(cv, "FOR $125", 600, 1290, 58, BLUE, prog(t, A["avg2"] - 0.6, 0.3))
+        ring(cv, 720, 1270, 150, 52, RED, 7, 1, 642, k=prog(t, A["avg2"] - 0.2, 0.4))
+        hand(cv, "ON AVERAGE", 600, 1350, 38, PENCIL, prog(t, A["avg2"] - 0.2, 0.3))
     kn = prog(t, T["never"], 0.3)
     if kn > 0:
-        hand(cv, "NEVER BUY ONE?", 540, 1380, 84, RED, kn, align="c", rot=-3)
+        hand(cv, "NEVER BUY ONE?", 540, 1480, 76, RED, kn, align="c", rot=-3)
     cv.restore()
 
 
@@ -256,10 +267,11 @@ def scene_buy(cv, t, a=1.0):
     hand(cv, "NO $1,000", 600, 620, 52, INK, ka)
     hand(cv, "FOR A NEW ONE", 600, 680, 52, INK, ka)
     kd = prog(t, A["disaster"] - 0.15, 0.3)
-    hand(cv, "LOSE A LITTLE", 170, 1040, 52, INK, prog(t, A["average"] - 0.15, 0.3))
-    hand(cv, "ON AVERAGE...", 170, 1104, 52, INK, prog(t, A["average"] - 0.15, 0.3))
-    hand(cv, "...BUT NO DISASTER", 170, 1240, 72, RED, kd)
-    underline(cv, 170, 170 + hand_w("...BUT NO DISASTER", 72), 1262, RED, 7, 1, 656, k=prog(t, A["disaster"], 0.35))
+    hand(cv, "EXPECTED VALUE =", 170, 1040, 52, INK, prog(t, A["bexp"] - 0.15, 0.3))
+    hand(cv, "ONLY THE AVERAGE", 170, 1104, 52, INK, prog(t, A["average"] - 0.15, 0.3))
+    hand(cv, "ONE BAD BREAK", 170, 1230, 72, RED, prog(t, A["bad"] - 0.15, 0.3))
+    hand(cv, "= DISASTER", 170, 1310, 72, RED, kd)
+    underline(cv, 170, 170 + hand_w("= DISASTER", 72), 1332, RED, 7, 1, 656, k=prog(t, A["disaster"], 0.35))
     cv.restore()
 
 
@@ -272,6 +284,7 @@ def scene_skip(cv, t, a=1.0):
     k0 = prog(t, T["skip"] - 0.2, 0.3)
     cross(cv, 200, 420, 1.2, k0, 660)
     hand(cv, "SKIP THE PLAN IF...", 270, 440, 64, RED, k0)
+    hand(cv, "TRUST THE EXPECTED VALUE", 170, 520, 42, GREEN, prog(t, A["trust"] - 0.15, 0.3))
     earbuds(cv, 290, 600, 1.1, prog(t, A["earbuds"] - 0.2, 0.3), 661)
     ke = prog(t, A["p10"] - 0.15, 0.3)
     hand(cv, "$10 PLAN", 520, 590, 52, INK, ke)
@@ -398,6 +411,6 @@ def frame(t):
 
 if __name__ == "__main__":
     E.run(frame, END, HERE, "073", [0, A["stamp"] + 0.4, A["add"], A["p32"] + 0.4, A["p292"] + 0.5,
-                                     A["p250"] + 0.4, A["p125"] + 0.5, T["never"] + 0.8, A["afford"] + 0.4,
+                                     A["p250"] + 0.4, A["p125"] + 0.5, A["avg2"] + 0.5, T["never"] + 0.8, A["afford"] + 0.4,
                                      A["disaster"] + 0.6, A["p100"] + 0.3, A["p60"] + 0.6, A["own"] + 0.6,
                                      A["deductible"] + 0.6, A["cant"] + 1.2, T_BACK + 0.4, END - 1 / FPS])

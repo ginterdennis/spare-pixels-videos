@@ -31,16 +31,31 @@ then one line on why it works. The "what humanity built" beat is optional now; d
 Shared code: `epkit.py` (timing, the frame-0 homework page, counters, CLI, sound bed) + `notebook.py`; copy ep02-ep04.
 
 ## The episode formula from episode 5 (user, 10 Dec 2026; replaces the one below)
-1. **Official hook:** "Why would I need [TOPIC] for?" on the homework page (topic circled, something moving), then
-   the narrator answers and a red stamp says **"EVERY TIME YOU [EVERYDAY ACTION]"** by ~2.5 s. The hook may be 7+
-   words (hookcheck H1 fails on purpose; the user's formula wins).
+1. **Official hook:** "What would I ever need [TOPIC] for?" on the homework page (topic circled, something moving),
+   then the narrator answers "Every time you [everyday action]." and a red stamp says **"EVERY TIME YOU [ACTION]"** by
+   ~3 s. The hook is 8+ words (hookcheck H1 fails on purpose; the user's formula wins).
 2. **Two real-world examples** a teen understands, each with a running number.
 3. **The more realistic, useful example goes further** into two decisions (when you'd decide one way, when the other;
    e.g. risk management for insurance). This is where the episode gives real advice; each side gets its own payoff.
 4. **Adult-life beat:** the series is for teens but school prepares you for adulthood, so one line shows where the
    same maths comes back as an adult with bigger stakes.
 5. **Clear takeaway:** "So next time ..." with a simple rule, then a seamless loop to frame 0.
-- Length follows the script (ep05: 77.5 s). Facts checked with a web search; sources in each episode's lines.py.
+- Length follows the script (ep05: 89.7 s). Facts checked with a web search; sources in each episode's lines.py.
+- The user reviews the script before it is produced.
+
+## Writing rules from the user's script reviews (10 Dec 2026)
+- **Every example must visibly use the topic.** Say the topic's name in each example and show its calculation on
+  screen (ep05 v1's laptop example only gave the store's margin, and the user said the link to expected value wasn't
+  clear; v2 writes EXPECTED VALUE = CHANCE IT BREAKS x REPAIR COST and calls the result "the plan's expected value").
+- **Name things clearly, never abstractly.** "an insurance plan on your laptop", not "a plan"; every number with its
+  unit ("100 dollars", never "a hundred"); no "this number" or "that".
+- **Plain, natural sentences**, the way you'd explain it to a friend. No clever or squeezed phrasing (rejected:
+  "you're buying away a disaster", "Stores keep half or more, so under one-twenty comes back").
+- **Questions in their full, natural form** ("Does that mean you should never buy one?", not "So never buy one?").
+- **Realistic, sourced, round numbers** a viewer can picture (a plan costs about 25% of the price: $250 on $1,000).
+- **Each side of a decision gets its reason and its payoff**, including the long view (skipping plans on cheap things
+  is annoying when one breaks, but over time you come out ahead).
+- **Teen examples, adult payoff** (see the formula, step 4).
 
 ## The episode formula for episodes 1-4 (35-50 s; the length follows the script)
 1. **Frame 0:** the kid's question in 6 words or fewer, handwritten on a homework page, one word circled in red pen
@@ -100,6 +115,6 @@ for K = 0, 1 (in parallel) > `render.py concat 2` > `python3 audio.py` > `bash m
 | 11 | Mean vs median | "Average salary" jumps when one billionaire walks in; the median doesn't | How the Census reports household income | Every time you read a headline | queued |
 | 12 | Big numbers | A million seconds is 11.6 days; a billion is 31.7 years | Distances in space | Every time a headline says billion | queued |
 | 13 | The sigmoid curve (flagship; the channel's name) | Learning guitar or lifting feels flat, then takes off, then levels off; most people quit right before the bend | How phones and EVs spread | Every time you start something new | queued (save for when the format has proven itself) |
-| 14 | Expected value (AP Stats) | (1) $2 Powerball ticket: smaller prizes x odds = ~32 cents, jackpot 1 in 292,201,338; (2) insurance plan on a $1,000 laptop ~25% = $250, stores keep >= half; BUY IT if you couldn't replace it, SKIP IT on cheap things (10 skipped $10 plans = $100 kept, one $40 breakage = still $60 ahead) | Car warranty, rental car insurance, insurance deductible | Every time you check out | **073, made 10 Dec (new formula), waiting for the user's OK** |
+| 14 | Expected value (AP Stats) | (1) $2 Powerball ticket: smaller prizes x odds = ~32 cents, jackpot 1 in 292,201,338; (2) insurance plan on a $1,000 laptop ~25% = $250, stores keep >= half; BUY IT if you couldn't replace it, SKIP IT on cheap things (10 skipped $10 plans = $100 kept, one $40 breakage = still $60 ahead) | Car warranty, rental car insurance, insurance deductible | Every time you check out | **073 v2, made 10 Dec (new formula; v2 names expected value in the laptop example), waiting for the user's OK** |
 
 Every number above must be checked with a web search (US sources) before it goes into an episode.

@@ -1,5 +1,5 @@
-"""Episode 5 "Why would I need expected value for?" (first episode on the 10 Dec formula: the hook "Why would I need
-X for? EVERY TIME YOU Y", two teen examples, the realistic one taken further into a buy/skip decision, one adult-life
+"""Episode 5 "What would I ever need expected value for?" (first episode on the 10 Dec formula: the hook "What would I ever
+need X for? EVERY TIME YOU Y", two teen examples, the realistic one taken further into a buy/skip decision, one adult-life
 beat, a clear takeaway). Script approved by the user on 10 Dec 2026; lines put into full sentences per
 claude/narration-rules.md (no colon setups, no stacked questions).
 
@@ -15,20 +15,21 @@ Facts (checked 10 Dec 2026):
 NARRATOR = "ethan"
 
 LINES = [
-    ("hook", "Why would I need expected value for?"),
+    ("hook", "What would I ever need expected value for?"),
     ("answer", "Every time you check out."),
-    ("lotto", "A two-dollar Powerball ticket's smaller prizes, times their odds, add up to about 32 cents, and the "
-              "jackpot is a one in 292 million shot."),
+    ("lotto", "A two-dollar Powerball ticket's smaller prizes, times their odds, give it an expected value of about 32 "
+              "cents, and the jackpot is a one in 292 million shot."),
     ("plan1", "Now the store offers you an insurance plan on your 1,000 dollar laptop for about 25 percent of the "
               "price, which is 250 dollars."),
-    ("plan2", "But stores keep at least half of what you pay for these plans. So out of your 250 dollars, 125 dollars "
-              "or less ever comes back to you as repairs."),
+    ("plan2", "The plan's expected value is the chance your laptop breaks times what the repair costs. Stores set the "
+              "price so they still keep at least half of what you pay, which means the plan's expected value is 125 "
+              "dollars or less. So you pay 250 dollars for something worth 125 dollars on average."),
     ("never", "Does that mean you should never buy one?"),
     ("buy", "If your laptop breaks in the middle of the semester and you can't afford a new one, the plan is worth "
-            "it. On average you lose a little money, but you're protected from a disaster."),
-    ("skip", "But if a store wants 10 dollars to protect 40 dollar earbuds, skip it. Skip ten plans like that and "
-             "you keep 100 dollars, and even if one thing breaks and costs 40 dollars, that's annoying, but you're "
-             "still 60 dollars ahead. That's being your own insurance company."),
+            "it. Expected value only tells you the average, and here one bad break would be a disaster."),
+    ("skip", "But for 40 dollar earbuds, trust the expected value and skip the 10 dollar plan. Skip ten plans like "
+             "that and you keep 100 dollars, and even if one thing breaks and costs 40 dollars, that's annoying, but "
+             "you're still 60 dollars ahead. That's being your own insurance company."),
     ("adult", "As an adult, it's the same math with bigger numbers, like a car warranty, rental car insurance, or "
               "your insurance deductible."),
     ("close", "So next time, ask yourself if you could replace it tomorrow. If you can, skip the plan, and if you "
