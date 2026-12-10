@@ -1,8 +1,8 @@
-# 074 "Sleep math" (made with the user in chat, 5 Dec 2026; posted Thu 10 Dec, TikTok 12:55 Berlin)
+# 074 "Sleep math" (made with the user in chat, 5 Dec 2026; posted Thu 10 Dec, TikTok 14:00 Berlin)
 
 A sleep explainer the user asked for, made in chat. Per the user it ignores the account's style rules: a cute, happy look
-with a round mascot in a nightcap and a sky that keeps changing between day and night behind every scene. It has the voice
-A+ narrator, phrase captions and one script of 16 full sentences (`lines.py`, approved by the user). v1 had keyword-style
+with a round mascot in a nightcap and a sky that keeps changing between day and night behind every scene. Narrator: Fish Official "Ethan" (user's pick on 10 Dec, after hearing Gregory, Sawyer, Jordan and Ethan; v2 had A+),
+phrase captions and one script of 16 full sentences (`lines.py`, approved by the user). v1 had keyword-style
 lines and squeezed pauses, so the user had it rewritten; the rules that came out of that are in the Claude project doc
 `claude/narration-rules.md`. No channel icon and no seamless loop (the user waived the style guidelines for this video),
 so `kit/brandcheck.py` B2/B4 do not apply.
@@ -22,7 +22,7 @@ Scenes:
 ## Build
 ```bash
 bash ../../setup.sh                       # voice A+
-python3 words.py                          # voice takes (vo.py: normal speed, pauses capped at 0.6 s) -> words.json
+python3 words.py                          # Fish ethan takes via vo.py (voice.use("ethan"), untouched takes) -> words.json
 python3 timing.py                         # -> rm/src/timing.json (line times, script words aligned to Whisper, captions)
 cd rm && mkdir -p public && cp <fredoka 500/600/700 + nunito 700/800/900 woff2 from @fontsource> public/ && npm ci
 npx remotion bundle src/index.ts --out-dir build && node stills.mjs 0 10 20 30 40

@@ -4,6 +4,7 @@ import sys
 sys.path.insert(0, "/home/claude/kit")
 import numpy as np
 import voice
+voice.use("ethan")                       # Fish Official Ethan (user, 10 Dec); Fish takes are never tightened
 
 SR = voice.SR
 _orig_say = voice.say
@@ -59,7 +60,7 @@ def say(text, check=True, tries=5):
     return _cache[text]
 
 
-voice.say = say
+# voice.say = say   # no tightening or tempo change (claude/narration-rules.md)
 
 
 # Whisper writes "kilometers" as "km" and "CO2" in several ways: compare them as the same word
