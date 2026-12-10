@@ -12,7 +12,8 @@ wants to motivate people, teens first, to study this stuff. Refined with the use
   answer: "YOU'LL USE IT: EVERY TIME YOU DRIVE / EVERY WEEK / ONCE A YEAR / ONLY IF YOU BUILD ROCKETS". If a topic is
   rarely used in daily life, say so; that honesty is the point and gives people something to argue about in comments.
 
-## Where and how often (user, 6 Dec 2026)
+## Where and how often (user, 6 Dec 2026; ALL channels since 10 Dec)
+- **10 Dec (user): "please upload these to all my channels"**: the series now goes to TikTok, Instagram and YouTube (TikTok 16:25 / IG 16:55 for 070-072; captions like 070's).
 - **YouTube Shorts only, for now** ("let's post this series on YouTube for now and see if it catches on, and then we
   can extend it"). Not on TikTok or Instagram until the user says so.
 - **One episode a day in YouTube slot A** (the slot that used to go to puzzles and the backlog; guessing games are
