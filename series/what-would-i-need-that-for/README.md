@@ -23,7 +23,13 @@ wants to motivate people, teens first, to study this stuff. Refined with the use
   1,000+ or any episode passes 5,000, tell the user in the next report and propose extending the series to TikTok and
   Instagram. Don't extend it on your own.
 
-## The episode formula (25-50 s; the length follows the script)
+## Two real-world examples per topic (user, 10 Dec 2026)
+"Give 2 real world examples per Math topic." Every episode since ep02 shows the topic doing its job in TWO everyday
+situations (e.g. percentages: a stacked store discount AND a 50% drop + 50% gain), each with its own running number,
+then one line on why it works. The "what humanity built" beat is optional now; drop it if the video runs long.
+Shared code: `epkit.py` (timing, the frame-0 homework page, counters, CLI, sound bed) + `notebook.py`; copy ep02-ep04.
+
+## The episode formula (35-50 s; the length follows the script)
 1. **Frame 0:** the kid's question in 6 words or fewer, handwritten on a homework page, one word circled in red pen
    and highlighted ("WHY WOULD I NEED SQUARES?"), with something already moving (the doodle car in the margin).
    The narrator reads the question at 0.00 s.
@@ -69,12 +75,12 @@ for K = 0, 1 (in parallel) > `render.py concat 2` > `python3 audio.py` > `bash m
 | # | Topic (school) | You (the stakes) | Us (zoom out) | Verdict | Status |
 |---|---|---|---|---|---|
 | 1 | Squares (pre-algebra) | Braking distance: 45 ft at 30 mph, ~180 ft at 60 (4x, not 2x) | Road engineers' sight-distance rule (AASHTO: 1.075 V² / a) | Every time you drive | **068 v2 (ethan), YouTube Sun 6 Dec 12:15** |
-| 2 | Percentages | "40% off, then 20% off" is 52% off, not 60% | Every interest rate and price tag runs on percentages | Every time you shop | queued |
-| 3 | Exponents | A credit card balance at ~20%+ APR when you only pay the minimum (check the Fed G.19 rate) | Viral growth, pandemics | Every month you have a card | queued |
+| 2 | Percentages | (1) "40% off, then 20% off" on a $100 jacket = you pay $48 (52% off, not 60%); (2) $1,000 drops 50% then climbs 50% = $750 | - | Every time you shop | **070, made 10 Dec** |
+| 3 | Exponents | (1) $1,000 on a card at ~22% APR (Fed G.19, accounts assessed interest, Q3 2026: 22.36%) doubles in ~38 months; (2) $1,000 at 16 at ~10% a year (S&P 500 average since 1957, before inflation) = ~$106,700 at 65 | - | Every time you borrow | **072, made 10 Dec** |
 | 4 | Algebra 1 | "Should I turn down a raise so I don't jump a tax bracket?" No: only the dollars above the line pay the higher rate (IRS brackets for the year) | How every paycheck's withholding is computed | Every paycheck | queued |
 | 5 | Logarithms | Earbuds at 100 dB vs 85 dB: every +3 dB halves the safe listening time (NIOSH: 85 dBA for 8 h, so 100 dB is ~15 min) | Earthquake magnitudes, pH | Every time you turn it up | queued |
-| 6 | Area (pi r²) | One 18-inch pizza has more pizza than two 12-inch ones | Pipe sizes and water flow | Every pizza night | queued |
-| 7 | Pythagorean theorem | TV sizes are diagonals: a 65-inch has ~40% more screen than a 55-inch | Carpenters square a corner with 3-4-5 | Every time you buy a screen | queued |
+| 6 | Area (pi r²) | (1) one 18-inch pizza (~254 sq in) beats two 12-inch (~226); (2) a 65-inch TV has ~40% more screen than a 55-inch | - | Every pizza night | **071, made 10 Dec** (covers row 7's TV example too) |
+| 7 | Pythagorean theorem | needs two new examples (the TV went into 071): e.g. will the couch fit through the door diagonally; a carpenter squaring a corner with 3-4-5 | - | Only if you build | queued |
 | 8 | Probability (Bayes) | Why a positive test for a rare condition can still probably be a false alarm | Spam filters | Rarely, but it matters when it does | queued |
 | 9 | Electricity (P = V x I) | Space heater + hair dryer on one 15-amp circuit trips the breaker (1,500 W + 1,875 W > 1,800 W at 120 V) | The power grid | Every winter morning | queued |
 | 10 | Slope | Wheelchair ramps: 1 inch of rise per foot of ramp (ADA 1:12) | Road grades, roofs | Only if you build | queued |
