@@ -1,0 +1,284 @@
+{
+ "hook": {
+  "dur": 2.87,
+  "text": "How one favor became 7 pets.",
+  "words": [
+   [
+    "how",
+    0.0,
+    0.12
+   ],
+   [
+    "one",
+    0.12,
+    0.4
+   ],
+   [
+    "favor",
+    0.4,
+    0.84
+   ],
+   [
+    "became",
+    0.84,
+    1.52
+   ],
+   [
+    "seven",
+    1.52,
+    2.02
+   ],
+   [
+    "pets.",
+    2.02,
+    2.46
+   ]
+  ]
+ },
+ "knock": {
+  "dur": 3.948,
+  "text": "Then the whole building knocked, because everyone was leaving town.",
+  "words": [
+   [
+    "then",
+    0.0,
+    0.14
+   ],
+   [
+    "the",
+    0.14,
+    0.28
+   ],
+   [
+    "whole",
+    0.28,
+    0.52
+   ],
+   [
+    "building",
+    0.52,
+    1.02
+   ],
+   [
+    "knocked",
+    1.02,
+    1.4
+   ],
+   [
+    "because",
+    1.82,
+    2.16
+   ],
+   [
+    "everyone",
+    2.16,
+    2.62
+   ],
+   [
+    "was",
+    2.62,
+    2.94
+   ],
+   [
+    "leaving",
+    2.94,
+    3.24
+   ],
+   [
+    "town.",
+    3.24,
+    3.58
+   ]
+  ]
+ },
+ "visits": {
+  "dur": 4.101,
+  "text": "Feeding each pet twice a day meant 14 visits a day.",
+  "words": [
+   [
+    "Feeding",
+    0.0,
+    0.34
+   ],
+   [
+    "each",
+    0.34,
+    0.58
+   ],
+   [
+    "pet",
+    0.58,
+    0.92
+   ],
+   [
+    "twice",
+    0.92,
+    1.28
+   ],
+   [
+    "a",
+    1.28,
+    1.54
+   ],
+   [
+    "day",
+    1.54,
+    1.78
+   ],
+   [
+    "meant",
+    1.78,
+    2.26
+   ],
+   [
+    "14",
+    2.26,
+    2.86
+   ],
+   [
+    "visits",
+    2.86,
+    3.34
+   ],
+   [
+    "a",
+    3.34,
+    3.66
+   ],
+   [
+    "day.",
+    3.66,
+    3.86
+   ]
+  ]
+ },
+ "photos": {
+  "dur": 2.636,
+  "text": "And the owners wanted photos every hour.",
+  "words": [
+   [
+    "and",
+    0.0,
+    0.08
+   ],
+   [
+    "the",
+    0.08,
+    0.18
+   ],
+   [
+    "owners",
+    0.18,
+    0.44
+   ],
+   [
+    "wanted",
+    0.44,
+    0.82
+   ],
+   [
+    "photos",
+    0.82,
+    1.28
+   ],
+   [
+    "every",
+    1.28,
+    1.92
+   ],
+   [
+    "hour.",
+    1.92,
+    2.32
+   ]
+  ]
+ },
+ "idea": {
+  "dur": 3.865,
+  "text": "So now Jonas sells feeding visits for 15 dollars each.",
+  "words": [
+   [
+    "So",
+    0.0,
+    0.12
+   ],
+   [
+    "now",
+    0.12,
+    0.32
+   ],
+   [
+    "Jonas",
+    0.32,
+    0.76
+   ],
+   [
+    "sells",
+    0.76,
+    1.08
+   ],
+   [
+    "feeding",
+    1.08,
+    1.48
+   ],
+   [
+    "visits",
+    1.48,
+    1.9
+   ],
+   [
+    "for",
+    1.9,
+    2.24
+   ],
+   [
+    "$15",
+    2.24,
+    2.8
+   ],
+   [
+    "each.",
+    2.8,
+    3.48
+   ]
+  ]
+ },
+ "pay": {
+  "dur": 3.873,
+  "text": "For 10 days, that's 2,100 dollars.",
+  "words": [
+   [
+    "For",
+    0.0,
+    0.08
+   ],
+   [
+    "10",
+    0.08,
+    0.36
+   ],
+   [
+    "days,",
+    0.36,
+    0.72
+   ],
+   [
+    "that's",
+    1.22,
+    1.54
+   ],
+   [
+    "$2",
+    1.54,
+    1.88
+   ],
+   [
+    ",100.",
+    1.88,
+    3.14
+   ]
+  ]
+ },
+ "_narrator": "adrian"
+}

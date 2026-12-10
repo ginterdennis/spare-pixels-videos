@@ -1,0 +1,67 @@
+{
+ "file": "videos/077-worth-ep2-snow-plow.mp4",
+ "series": "WORTH-EN",
+ "episode": 2,
+ "style": "paper ledger",
+ "hook": "Worth $50 to plow your driveway?",
+ "reveal_s": 1.4,
+ "length_s": 29.8,
+ "thumbnail_offset_ms": 300,
+ "voiced": true,
+ "voice": "ethan",
+ "tiktok_title": "Worth $50 to plow your driveway?",
+ "tiktok_text": "Worth $50 to plow your driveway? ❄️\nShoveling 4 inches off ~875 sq ft took 25 min in a timed test (Low Technology Institute), so at $30/h your cost is about $13. Plows charge about $30-$75 a visit (HomeGuide, Angi, contractor guides). 15 min with the drive between houses = driver (BLS median $18.82/h) + truck (~$36/h, contractor guide): their cost about $14, our estimate. Pay if your hour is worth more than $120. Big storms that take hours to shovel are a different story. Not financial advice.\nPAY or DIY? 👇\n#personalfinance #moneytips #diyvspro #worthit #snowremoval #fyp",
+ "ig_text": "Worth $50 to plow your driveway? ❄️\nShoveling 4 inches off ~875 sq ft took 25 min in a timed test (Low Technology Institute), so at $30/h your cost is about $13. Plows charge about $30-$75 a visit (HomeGuide, Angi, contractor guides). 15 min with the drive between houses = driver (BLS median $18.82/h) + truck (~$36/h, contractor guide): their cost about $14, our estimate. Pay if your hour is worth more than $120. Big storms that take hours to shovel are a different story. Not financial advice.\nPAY or DIY? 👇\n#personalfinance #moneytips #diyvspro #worthit #snowremoval",
+ "youtube_title": "Worth $50 to plow your driveway? (Worth paying for?)",
+ "youtube_text": "Worth $50 to plow your driveway?\nShoveling 4 inches took 25 minutes in a timed test (Low Technology Institute); at $30 an hour that is about $13. A plow visit costs about $30-$75 (HomeGuide, Angi, contractor guides). With the drive between houses, 15 minutes of driver (BLS median $18.82 an hour) and truck (about $36 an hour, contractor guide) is about $14: our estimate. So the break-even hour is $120; big storms that take hours to shovel are a different story. Not financial advice.\nPAY or DIY?\n#personalfinance #moneytips #diyvspro #snowremoval #shorts",
+ "youtube_category": "27",
+ "facts": [
+  {
+   "fact": "Plow price per visit: standard driveway $50-$75 (small $40-$60), up to 6 in; deeper storms +$10-$30; 15 min per driveway incl. drive time; 15-25 driveways a shift; truck plow operating cost $30-$40/h (example $35.67).",
+   "source": "eden.studio contractor pricing guide (updated Oct 11, 2026)",
+   "url": "https://eden.studio/blog/how-much-to-charge-for-snow-plowing-driveways/"
+  },
+  {
+   "fact": "$30-$70 a visit; $30-$50 for an average driveway under 70 ft.",
+   "source": "HomeGuide snow removal cost",
+   "url": "https://www.homeguide.com/costs/snow-removal-cost"
+  },
+  {
+   "fact": "Single-car $40-$75, two-car $75-$125 a visit (driveway + walk); seasonal $300-$700 (updated Oct 15, 2026).",
+   "source": "Angi",
+   "url": "https://angi.com/articles/how-much-does-annual-snow-removal-contract-cost.htm"
+  },
+  {
+   "fact": "Timed test, 4 inches of snow: shovel 25:00 for 875 sq ft; snowblower 14:01 and snow scoop 18:27 for 813 sq ft.",
+   "source": "Low Technology Institute",
+   "url": "https://lowtechinstitute.org/wiki/clearing-snow-snowblower-snow-scoop-and-shovel/"
+  },
+  {
+   "fact": "Landscaping and groundskeeping workers (37-3011) median $18.82/h (BLS 2025 wage data). 15 min = $4.71.",
+   "source": "O*NET OnLine (BLS data)",
+   "url": "https://www.onetonline.org/link/localwages/37-3011.00"
+  },
+  {
+   "fact": "Median weekly earnings of full-time wage and salary workers $1,204 in 2025 (~$30/h), used as an assumption.",
+   "source": "BLS, The Economics Daily, Feb 27, 2026",
+   "url": "https://www.bls.gov/opub/ted/2026/median-weekly-earnings-were-1204-in-2025.htm"
+  },
+  {
+   "fact": "A medium or large driveway could take several hours with only a shovel (updated Jul 9, 2026).",
+   "source": "Angi, Snow Shovel vs. Snow Blower",
+   "url": "https://angi.com/articles/snow-shovel-vs-blower.htm"
+  },
+  {
+   "fact": "Estimate (ours): their cost = $4.71 driver + $8.92 truck (15 min x $35.67) = $13.63 -> $14. Value created about $0; break-even hour $50 / (25/60 h) = $120. Fiction: the neighbor, the house, 6 AM, the drawn route.",
+   "source": "estimate / story",
+   "url": ""
+  }
+ ],
+ "checks": [
+  "hookcheck --hook \"Worth $50 to plow your driveway?\" --reveal 1.4: PASS H1 6 words, PASS H2 motion 16.9/22.7/30.5, PASS H3 peak -1.5 dB, PASS H4 reveal 1.4 s, PASS H6 luma std 66",
+  "brandcheck: PASS B2 icon match 1.00, PASS B5 no neon 0 of 4 frames, PASS B4 loop 2.2 (max 14)",
+  "A8 captions vs Whisper on the final narration: 77 words matched (0 missed), mean |offset| 0.026 s, max 0.31 s",
+  "loudness -14.7 LUFS; AAC 48 kHz; 1080x1920 30 fps H.264, 29.8 s; no EUR/kilos/meters/C/DD.MM"
+ ],
+ "notes": "Worth paying for? ep 2 (series WORTH-EN, style paper ledger). Voice ethan (Fish), isAiGenerated true. Verdict DIY / it depends (pay for big storms). Lever SCALE. No ask; PAY or DIY? only in captions. Stamp OR 25 MINUTES? + cut at 1.4 s (A9), word captions (A8), running numbers YOUR COST / THEIR COST, the no-gap ruler, break-even stamp, twist, seamless loop. YouTube category 27."
+}

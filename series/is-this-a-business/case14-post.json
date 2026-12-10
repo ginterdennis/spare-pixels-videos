@@ -1,0 +1,49 @@
+{
+ "file": "videos/076-biz-case14-pet-visits.mp4",
+ "hook": "How one favor became 7 pets.",
+ "reveal_s": 1.4,
+ "length_s": 24.43,
+ "thumbnail_offset_ms": 300,
+ "voiced": true,
+ "voice": "adrian",
+ "tiktok_title": "How one favor became 7 pets",
+ "tiktok_text": "How one favor became 7 pets. 🐾\nUS pet sitters charge about $22-$30 a visit (Rover's national average for a drop-in is $22; HomeGuide says $25 for 30 minutes, and most add about $5 on holidays). AAA expected a record 122.4 million Americans to travel over last year's year-end holidays. The 7 pets and Jonas's $15 a visit are the story.\nWhat would you charge a visit? 👇\n#isthisabusiness #businessidea #sidehustle #petsitting #holidays #fyp",
+ "ig_text": "How one favor became 7 pets. 🐾\nUS pet sitters charge about $22-$30 a visit (Rover's national average for a drop-in is $22; HomeGuide says $25 for 30 minutes, and most add about $5 on holidays). AAA expected a record 122.4 million Americans to travel over last year's year-end holidays. The 7 pets and Jonas's $15 a visit are the story.\nWhat would you charge a visit? 👇\n#isthisabusiness #businessidea #sidehustle #petsitting #holidays",
+ "youtube_title": "How one favor became 7 pets (Is this a business?)",
+ "youtube_text": "How one favor became 7 pets.\nReal prices: US pet sitters charge about $22-$30 a visit (Rover national average drop-in $22; HomeGuide $25 per 30-minute visit, most add about $5 on holidays). The 7 pets and the photo requests are the story; $15 a visit is Jonas's idea.\nWhat would you charge a visit?\n#isthisabusiness #businessidea #sidehustle #petsitting #shorts",
+ "youtube_category": "27",
+ "facts": [
+  {
+   "fact": "US national averages from Rover cat-sitter data (Sept 2025; page updated Sep 23, 2026): drop-in visit $22 a visit; house sitting $58.33 a night; boarding $44.97 a night. Low end of the receipt row 'Sitters (US) $22-$30'.",
+   "source": "Rover, 'Cat Sitting Prices' (national)",
+   "url": "https://www.rover.com/blog/national-cat-sitting-price/"
+  },
+  {
+   "fact": "Pet sitters charge $25 per 30-minute visit on average; most charge an additional $5 on holidays (so about $30 a holiday visit). High end of the receipt row.",
+   "source": "HomeGuide, 'How Much Does A Pet Sitter Cost?'",
+   "url": "https://homeguide.com/costs/pet-sitting-prices"
+  },
+  {
+   "fact": "Care.com (Aug 12, 2026): national average $16.43 for a one-hour cat-sitting visit; rates tend to rise over the holidays because demand is higher. Background only (Jonas's $15 sits below the sitter averages).",
+   "source": "Care.com, 'How much should I charge for cat sitting?'",
+   "url": "https://www.care.com/c/cat-sitting-rates/"
+  },
+  {
+   "fact": "AAA projected a record 122.4 million Americans traveling 50+ miles from home Dec 20, 2025 - Jan 1, 2026 (109.5 million by car, 8.03 million by air). Caption context; the 2026 forecast was not out on Dec 10, 2026.",
+   "source": "AAA Newsroom, year-end holiday travel forecast (Dec 2025)",
+   "url": "https://newsroom.aaa.com/2025/12/aaa-year-end-holiday-travel-forecast/"
+  },
+  {
+   "fact": "Fiction (Jonas's story): Dec 22, the 7 pets in 7 apartments (tabby, dog, parrot, grey cat, fish, bunny, turtle), twice a day = 14 visits a day, the hourly photo requests on day 3, 10 days, Jonas's $15 a visit, 140 visits = $2,100.",
+   "source": "story",
+   "url": ""
+  }
+ ],
+ "checks": [
+  "hookcheck --hook \"How one favor became 7 pets.\" --reveal 1.4: PASS H1 6 words, PASS H2 motion 20.6/21.3/47.4, PASS H3 peak -1.5 dB, PASS H4 reveal 1.4 s, PASS H6 luma std 59",
+  "brandcheck (default: icon + loop + no neon): PASS B2 icon match 1.00, PASS B5 no neon 0 of 4 frames, PASS B4 loop first vs last frame 2.5 (max 14)",
+  "A8 captions vs Whisper on the final narration track: 42 of 42 words matched, mean |offset| 0.034 s, max 0.16 s (verify_caps_c14.py)",
+  "loudness -14.7 LUFS integrated; audio AAC 48 kHz; 1080x1920 30 fps H.264, 24.43 s"
+ ],
+ "notes": "Case 14, built like 022/059/065 with action A14 (short script: 6 lines, Adrian's untouched takes, 0.4 s between sentences, 24.4 s vs 065 v2's 28.6 s) and the comment question asking for the viewer's own number. isAiGenerated true (voice adrian). No ask anywhere; frame 0 has no comment question. Stamp ME TOO! + cut at 1.4 s (A9); word-by-word captions (A8); HIS PAY $2,100 lands 3.4 s before the end, then the loop into the hallway. YouTube category 27."
+}
