@@ -1,4 +1,4 @@
-# 074 "Sleep math" (made with the user in chat, 5 Dec 2026; posted Thu 10 Dec, TikTok 12:55 Berlin)
+# 074 "Sleep math" (made with the user in chat, 5 Dec 2026; posted Thu 10 Dec, TikTok 22:55 Berlin right after 073)
 
 A sleep explainer the user asked for, made in chat. Per the user it ignores the account's style rules: a cute, happy look
 with a round mascot in a nightcap and a sky that keeps changing between day and night behind every scene. Narrator: Fish Official "Ethan" (user's pick on 10 Dec, after hearing Gregory, Sawyer, Jordan and Ethan; v2 had A+),
