@@ -83,6 +83,6 @@ What 041 "P vs NP" (v2, `tests/041-p-vs-np/`, `videos/041-p-vs-np.mp4`) did diff
 - 50,000 views on any video (TikTok or Instagram) = goal met; say so in the report and make a Part 2 within 24 h.
 
 ## Looked at and not changed (27 Nov)
-- **Voice A+ stays** (user decision). Voiced posts carry TikTok's AI label, and TikTok now lets viewers dial AI content down in Manage Topics. So far voice shows no watch-time penalty (033, voiced, kept 71% from 3 to 10 s; 030 61%). Bring it to the user only if voiced videos fall clearly behind silent ones on V-built cases.
+- **Voice A+ stays** (user decision). Voiced posts carried TikTok's AI label until 10 Dec (TikTok lets viewers dial AI content down in Manage Topics); since 11 Dec no post gets the label (user). So far voice shows no watch-time penalty (033, voiced, kept 71% from 3 to 10 s; 030 61%). Bring it to the user only if voiced videos fall clearly behind silent ones on V-built cases.
 - **Posting times stay** (12:55 / 16:25 / 20:25 Berlin). The test batches are European (DE, AT, GB, NL, Nordics), so these are midday, afternoon and evening for them.
 - **Country mix:** test batches swing between mostly German/Austrian and mostly British/Nordic. Average watch is not clearly better either way, so no language switch; V7 covers it.

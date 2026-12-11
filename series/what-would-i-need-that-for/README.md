@@ -94,7 +94,7 @@ word times > words.json) > `timing.py` (T, A anchors) > `python3 render.py still
 for K = 0, 1 (in parallel) > `render.py concat 2` > `python3 audio.py` > `bash mux.sh` > `kit/hookcheck.py` +
 `kit/brandcheck.py` > `videos/<id>-wwintf-<slug>.mp4`, commit, push, Buffer.
 - **YouTube post** (CLAUDE.md step 8): channel `6b0a92b68541f09ecbd07cf2`, title = the hook question (e.g. "Why would I
-  ever need squares?"), categoryId "27" (Education), madeForKids false, isAiGenerated true (narrator voice), description
+  ever need squares?"), categoryId "27" (Education), madeForKids false, isAiGenerated false (user, 11 Dec 2026; true until 10 Dec), description
   = hook line + 1-3 lines of context with the sources and caveats + at most one comment question + 4-5 hashtags ending
   with #shorts (e.g. #math #whatwouldineedthatfor #learnontiktok is TikTok-only: don't use it here).
 - **Log:** posts.csv series `WWINTF`, part = episode number, notes: style notebook, voice, YouTube Buffer id, sources.

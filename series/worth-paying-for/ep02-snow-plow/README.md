@@ -2,7 +2,7 @@
 
 - **File:** `videos/077-worth-ep2-snow-plow.mp4` (1080x1920, 30 fps, H.264, AAC 48 kHz, 29.8 s)
 - **Airs:** Sat 12 Dec 2026, TikTok 20:25 / Instagram 20:55 Berlin (the daily Business slot, "Worth paying for?" day).
-- **Voice:** Fish "ethan" (brief of the 10 Dec run). Untouched takes, 0.4 s between sentences, every line passed the Whisper word check. `isAiGenerated: true`.
+- **Voice:** Fish "ethan" (brief of the 10 Dec run). Untouched takes, 0.4 s between sentences, every line passed the Whisper word check. `isAiGenerated: false` (switched on 11 Dec, user).
 - **Style: paper ledger.** Money topic, so receipts, ledger paper and rubber stamps (brand/README.md topic table), with the story beats in the Business series' warm paper world: a snowy suburban driveway at 6 AM, the coral-hoodie neighbor from case 1's house (in a cap) with a snow shovel, a teal pickup with a gold plow blade, a plow company's yard sign. No neon, no glow; colors only via `C.*` / `nc()`.
 - **Verdict: DIY, "it depends"** (the series wants 1 in 3; episode 1 was PAY). On a normal snow the plow has no cost edge over you with a shovel, so there is almost no value created and the price buys convenience; pay for the big storms.
 - **Lever: SCALE** (named in the voice and stamped on screen): the truck clears a driveway in minutes and works about 20 driveways a night, but with the drive between houses each one still costs about 15 minutes of a driver and a truck.
